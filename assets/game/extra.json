@@ -1,0 +1,775 @@
+{
+ "anims": {
+  "0": {
+   "eat": {
+    "file": "/assets/game/anim/angelfish-eat.png?v=5c33d32f04",
+    "width": 125,
+    "height": 104,
+    "frames": 6,
+    "ox": 0.0,
+    "oy": 0.0
+   },
+   "turn": {
+    "file": "/assets/game/anim/angelfish-turn.png?v=91dcd8c1a3",
+    "width": 116,
+    "height": 105,
+    "frames": 5,
+    "ox": -4.5,
+    "oy": 0.5
+   }
+  },
+  "1": {
+   "eat": {
+    "file": "/assets/game/anim/anglerfish-eat.png?v=da4298e271",
+    "width": 195,
+    "height": 180,
+    "frames": 6,
+    "ox": -3.0,
+    "oy": -5.5
+   },
+   "turn": {
+    "file": "/assets/game/anim/anglerfish-turn.png?v=5973adc766",
+    "width": 197,
+    "height": 159,
+    "frames": 5,
+    "ox": -2.0,
+    "oy": -6.0
+   }
+  },
+  "2": {
+   "eat": {
+    "file": "/assets/game/anim/barracuda-eat.png?v=6005ea91c9",
+    "width": 270,
+    "height": 120,
+    "frames": 6,
+    "ox": 11.0,
+    "oy": 1.5
+   },
+   "turn": {
+    "file": "/assets/game/anim/barracuda-turn.png?v=b02710c2e2",
+    "width": 196,
+    "height": 120,
+    "frames": 5,
+    "ox": -10.0,
+    "oy": 1.5
+   }
+  },
+  "4": {
+   "eat": {
+    "file": "/assets/game/anim/john-dory-eat.png?v=912cf3699d",
+    "width": 176,
+    "height": 177,
+    "frames": 6,
+    "ox": 3.5,
+    "oy": -2.5
+   },
+   "turn": {
+    "file": "/assets/game/anim/john-dory-turn.png?v=b19b4f704e",
+    "width": 152,
+    "height": 180,
+    "frames": 5,
+    "ox": -4.5,
+    "oy": -1.0
+   }
+  },
+  "5": {
+   "eat": {
+    "file": "/assets/game/anim/lionfish-eat.png?v=68c99679ae",
+    "width": 178,
+    "height": 158,
+    "frames": 6,
+    "ox": -1.5,
+    "oy": -0.5
+   },
+   "turn": {
+    "file": "/assets/game/anim/lionfish-turn.png?v=627e719c23",
+    "width": 158,
+    "height": 154,
+    "frames": 5,
+    "ox": -10.5,
+    "oy": -3.5
+   }
+  },
+  "6": {
+   "eat": {
+    "file": "/assets/game/anim/marlin-eat.png?v=cf64e02c9c",
+    "width": 250,
+    "height": 168,
+    "frames": 5,
+    "ox": 0.0,
+    "oy": -2.5
+   },
+   "turn": {
+    "file": "/assets/game/anim/marlin-turn.png?v=723a1c562d",
+    "width": 245,
+    "height": 160,
+    "frames": 5,
+    "ox": -2.5,
+    "oy": -3.5
+   }
+  },
+  "8": {
+   "turn": {
+    "file": "/assets/game/anim/minnow-turn.png?v=4bb231896c",
+    "width": 65,
+    "height": 34,
+    "frames": 3,
+    "ox": 1.0,
+    "oy": 0.5
+   }
+  },
+  "9": {
+   "eat": {
+    "file": "/assets/game/anim/orca-eat.png?v=9dc96ed9d2",
+    "width": 240,
+    "height": 96,
+    "frames": 6,
+    "ox": 2.5,
+    "oy": -11.5
+   },
+   "turn": {
+    "file": "/assets/game/anim/orca-turn.png?v=24a75c0783",
+    "width": 230,
+    "height": 120,
+    "frames": 5,
+    "ox": -2.5,
+    "oy": -2.5
+   }
+  },
+  "11": {
+   "eat": {
+    "file": "/assets/game/anim/parrotfish-eat.png?v=830f924888",
+    "width": 200,
+    "height": 145,
+    "frames": 6,
+    "ox": 0.0,
+    "oy": -3.0
+   },
+   "turn": {
+    "file": "/assets/game/anim/parrotfish-turn.png?v=5d174084c7",
+    "width": 191,
+    "height": 141,
+    "frames": 5,
+    "ox": -4.5,
+    "oy": -1.0
+   }
+  },
+  "12": {
+   "eat": {
+    "file": "/assets/game/anim/pufferfish-eat.png?v=d6326774f8",
+    "width": 186,
+    "height": 120,
+    "frames": 7,
+    "ox": -2.5,
+    "oy": 0.0
+   },
+   "puff": {
+    "file": "/assets/game/anim/pufferfish-puff.png?v=5257ffa240",
+    "width": 190,
+    "height": 170,
+    "frames": 6,
+    "ox": -3.5,
+    "oy": 0.0
+   },
+   "turn": {
+    "file": "/assets/game/anim/pufferfish-turn.png?v=ac4ad05714",
+    "width": 150,
+    "height": 120,
+    "frames": 5,
+    "ox": -14.5,
+    "oy": 0.0
+   }
+  },
+  "13": {
+   "eat": {
+    "file": "/assets/game/anim/shark-eat.png?v=7a73f8e24f",
+    "width": 367,
+    "height": 137,
+    "frames": 6,
+    "ox": -1.5,
+    "oy": 1.0
+   },
+   "turn": {
+    "file": "/assets/game/anim/shark-turn.png?v=85970c3cd2",
+    "width": 271,
+    "height": 140,
+    "frames": 5,
+    "ox": -44.5,
+    "oy": 1.5
+   }
+  },
+  "14": {
+   "eat": {
+    "file": "/assets/game/anim/surgeonfish-eat.png?v=3d461721e5",
+    "width": 170,
+    "height": 103,
+    "frames": 5,
+    "ox": 2.0,
+    "oy": -1.0
+   },
+   "turn": {
+    "file": "/assets/game/anim/surgeonfish-turn.png?v=9d83a2cb58",
+    "width": 152,
+    "height": 105,
+    "frames": 5,
+    "ox": -5.0,
+    "oy": -2.0
+   }
+  },
+  "15": {
+   "eat": {
+    "file": "/assets/game/anim/tuna-eat.png?v=287182d07b",
+    "width": 240,
+    "height": 120,
+    "frames": 6,
+    "ox": 1.0,
+    "oy": 0.0
+   },
+   "turn": {
+    "file": "/assets/game/anim/tuna-turn.png?v=953b2413ef",
+    "width": 226,
+    "height": 119,
+    "frames": 5,
+    "ox": -4.0,
+    "oy": 0.5
+   }
+  },
+  "16": {
+   "eat": {
+    "file": "/assets/game/anim/anglerfish-feeding-frenzy-2-eat.png?v=8801c14077",
+    "width": 226,
+    "height": 249,
+    "frames": 7,
+    "ox": -1.0,
+    "oy": 1.5
+   },
+   "turn": {
+    "file": "/assets/game/anim/anglerfish-feeding-frenzy-2-turn.png?v=9757d97bb0",
+    "width": 213,
+    "height": 183,
+    "frames": 7,
+    "ox": -0.5,
+    "oy": 1.5
+   }
+  },
+  "17": {
+   "eat": {
+    "file": "/assets/game/anim/humphead-wrasse-eat.png?v=ee90158b1c",
+    "width": 275,
+    "height": 140,
+    "frames": 8,
+    "ox": -0.5,
+    "oy": 3.0
+   },
+   "turn": {
+    "file": "/assets/game/anim/humphead-wrasse-turn.png?v=97731f42af",
+    "width": 265,
+    "height": 144,
+    "frames": 6,
+    "ox": -6.5,
+    "oy": 6.0
+   }
+  }
+ },
+ "fx": {
+  "chomp": {
+   "file": "/assets/game/fx/chomp.png?v=6c54c4d49e",
+   "width": 170,
+   "height": 138,
+   "frames": 1
+  },
+  "crunch": {
+   "file": "/assets/game/fx/crunch.png?v=eaa2d72d65",
+   "width": 170,
+   "height": 138,
+   "frames": 1
+  },
+  "gulp": {
+   "file": "/assets/game/fx/gulp.png?v=dc3d6c2d29",
+   "width": 170,
+   "height": 138,
+   "frames": 1
+  },
+  "chomp-small": {
+   "file": "/assets/game/fx/chomp-small.png?v=268442017e",
+   "width": 113,
+   "height": 92,
+   "frames": 1
+  },
+  "crunch-small": {
+   "file": "/assets/game/fx/crunch-small.png?v=487e80d507",
+   "width": 113,
+   "height": 92,
+   "frames": 1
+  },
+  "yum": {
+   "file": "/assets/game/fx/yum.png?v=9d6c7c7ec1",
+   "width": 113,
+   "height": 92,
+   "frames": 1
+  },
+  "munch": {
+   "file": "/assets/game/fx/munch.png?v=2eb3cbd77c",
+   "width": 73,
+   "height": 60,
+   "frames": 1
+  },
+  "gulp-mini": {
+   "file": "/assets/game/fx/gulp-mini.png?v=a21c015f77",
+   "width": 73,
+   "height": 60,
+   "frames": 1
+  },
+  "slurp": {
+   "file": "/assets/game/fx/slurp.png?v=ea4bf8c67e",
+   "width": 73,
+   "height": 60,
+   "frames": 1
+  },
+  "sparkle-pink": {
+   "file": "/assets/game/fx/sparkle-pink.png?v=08ea38cf4a",
+   "width": 30,
+   "height": 31,
+   "frames": 1
+  },
+  "sparkle-gold": {
+   "file": "/assets/game/fx/sparkle-gold.png?v=8af4842ff7",
+   "width": 30,
+   "height": 31,
+   "frames": 1
+  },
+  "sparkle-green": {
+   "file": "/assets/game/fx/sparkle-green.png?v=a54c77fc10",
+   "width": 30,
+   "height": 31,
+   "frames": 1
+  },
+  "sparkle-amber": {
+   "file": "/assets/game/fx/sparkle-amber.png?v=a453e7c67b",
+   "width": 30,
+   "height": 31,
+   "frames": 1
+  },
+  "flare": {
+   "file": "/assets/game/fx/flare.png?v=40ca96e669",
+   "width": 66,
+   "height": 65,
+   "frames": 1
+  },
+  "shock": {
+   "file": "/assets/game/fx/shock.png?v=edecf59af5",
+   "width": 494,
+   "height": 495,
+   "frames": 1
+  },
+  "bubble": {
+   "file": "/assets/game/fx/bubble.png?v=69cf391794",
+   "width": 32,
+   "height": 32,
+   "frames": 1
+  },
+  "smoke-green": {
+   "file": "/assets/game/fx/smoke-green.png?v=3467029c3f",
+   "width": 27,
+   "height": 28,
+   "frames": 1
+  },
+  "starburst": {
+   "file": "/assets/game/fx/starburst.png?v=f4f05bd414",
+   "width": 166,
+   "height": 166,
+   "frames": 1
+  },
+  "star": {
+   "file": "/assets/game/fx/star.png?v=d407393790",
+   "width": 24,
+   "height": 22,
+   "frames": 1
+  },
+  "stun": {
+   "file": "/assets/game/fx/stun.png?v=26c018d981",
+   "width": 92,
+   "height": 16,
+   "frames": 10
+  },
+  "explosion": {
+   "file": "/assets/game/fx/explosion.png?v=fc4ba92677",
+   "width": 127,
+   "height": 130,
+   "frames": 5
+  },
+  "smoke": {
+   "file": "/assets/game/fx/smoke.png?v=9b4fcae32b",
+   "width": 132,
+   "height": 133,
+   "frames": 1
+  },
+  "boom": {
+   "file": "/assets/game/fx/boom.png?v=1519912238",
+   "width": 162,
+   "height": 164,
+   "frames": 16
+  }
+ },
+ "items": {
+  "mine": {
+   "file": "/assets/game/items/mine.png?v=1d5fb72c83",
+   "width": 68,
+   "height": 68,
+   "frames": 1
+  },
+  "double": {
+   "file": "/assets/game/items/double.png?v=6ee0cff703",
+   "width": 36,
+   "height": 36,
+   "frames": 1
+  },
+  "mystery": {
+   "file": "/assets/game/items/mystery.png?v=d7e80c2554",
+   "width": 36,
+   "height": 36,
+   "frames": 1
+  },
+  "speed": {
+   "file": "/assets/game/items/speed.png?v=371f746c31",
+   "width": 36,
+   "height": 36,
+   "frames": 1
+  },
+  "time": {
+   "file": "/assets/game/items/time.png?v=17fdc4e491",
+   "width": 36,
+   "height": 36,
+   "frames": 1
+  },
+  "chest-open": {
+   "file": "/assets/game/items/chest-open.png?v=fc94f99edb",
+   "width": 188,
+   "height": 174,
+   "frames": 7
+  },
+  "chest": {
+   "file": "/assets/game/items/chest.png?v=b431afb00b",
+   "width": 212,
+   "height": 147,
+   "frames": 1
+  },
+  "seastar": {
+   "file": "/assets/game/items/seastar.png?v=eb4e12fb75",
+   "width": 92,
+   "height": 96,
+   "frames": 1
+  },
+  "coin": {
+   "file": "/assets/game/items/coin.png?v=d9aaa58e69",
+   "width": 86,
+   "height": 86,
+   "frames": 1
+  },
+  "coin-silver": {
+   "file": "/assets/game/items/coin-silver.png?v=d7a64105c3",
+   "width": 86,
+   "height": 86,
+   "frames": 1
+  },
+  "diamond": {
+   "file": "/assets/game/items/diamond.png?v=311869f456",
+   "width": 96,
+   "height": 76,
+   "frames": 1
+  },
+  "jelly-1": {
+   "file": "/assets/game/items/jelly-1.png?v=3fb852a43b",
+   "width": 62,
+   "height": 106,
+   "frames": 1
+  },
+  "jelly-2": {
+   "file": "/assets/game/items/jelly-2.png?v=141e732c42",
+   "width": 62,
+   "height": 104,
+   "frames": 1
+  },
+  "jelly-3": {
+   "file": "/assets/game/items/jelly-3.png?v=e742bd96c3",
+   "width": 62,
+   "height": 100,
+   "frames": 1
+  },
+  "jelly-4": {
+   "file": "/assets/game/items/jelly-4.png?v=2d15be9df1",
+   "width": 65,
+   "height": 94,
+   "frames": 1
+  },
+  "jelly-5": {
+   "file": "/assets/game/items/jelly-5.png?v=4db5482632",
+   "width": 64,
+   "height": 86,
+   "frames": 1
+  },
+  "jelly-6": {
+   "file": "/assets/game/items/jelly-6.png?v=63c516a668",
+   "width": 63,
+   "height": 84,
+   "frames": 1
+  },
+  "anchor": {
+   "file": "/assets/game/items/anchor.png?v=e0e65afb35",
+   "width": 237,
+   "height": 260,
+   "frames": 1
+  },
+  "seaweed": {
+   "file": "/assets/game/items/seaweed.png?v=eec29f08bf",
+   "width": 125,
+   "height": 260,
+   "frames": 1
+  },
+  "starfish": {
+   "file": "/assets/game/items/starfish.png?v=d444198dd0",
+   "width": 191,
+   "height": 178,
+   "frames": 1
+  },
+  "turtle": {
+   "file": "/assets/game/items/turtle.png?v=4681faa2b6",
+   "width": 260,
+   "height": 175,
+   "frames": 1
+  },
+  "seahorse": {
+   "file": "/assets/game/items/seahorse.png?v=de36223e5c",
+   "width": 143,
+   "height": 260,
+   "frames": 1
+  }
+ },
+ "props": {
+  "big-ridge": [
+   {
+    "file": "/assets/game/props/big-ridge-0.png?v=26dab67d28",
+    "width": 400,
+    "height": 122
+   },
+   {
+    "file": "/assets/game/props/big-ridge-1.png?v=a789e961ef",
+    "width": 170,
+    "height": 182
+   },
+   {
+    "file": "/assets/game/props/big-ridge-2.png?v=37a2a8f853",
+    "width": 189,
+    "height": 152
+   },
+   {
+    "file": "/assets/game/props/big-ridge-3.png?v=93a1159b26",
+    "width": 166,
+    "height": 177
+   }
+  ],
+  "deep-sea": [
+   {
+    "file": "/assets/game/props/deep-sea-0.png?v=a0ede61425",
+    "width": 406,
+    "height": 133
+   },
+   {
+    "file": "/assets/game/props/deep-sea-1.png?v=52cb2d9074",
+    "width": 267,
+    "height": 100
+   },
+   {
+    "file": "/assets/game/props/deep-sea-2.png?v=607dd9f3f2",
+    "width": 152,
+    "height": 132
+   }
+  ],
+  "lost-city": [
+   {
+    "file": "/assets/game/props/lost-city-0.png?v=a1e6f1a35a",
+    "width": 618,
+    "height": 153
+   },
+   {
+    "file": "/assets/game/props/lost-city-1.png?v=79271a9c78",
+    "width": 124,
+    "height": 135
+   }
+  ],
+  "pottery-cave": [
+   {
+    "file": "/assets/game/props/pottery-cave-0.png?v=895ec13805",
+    "width": 270,
+    "height": 106
+   },
+   {
+    "file": "/assets/game/props/pottery-cave-1.png?v=80207cd3f3",
+    "width": 291,
+    "height": 98
+   },
+   {
+    "file": "/assets/game/props/pottery-cave-2.png?v=91e0cfaa85",
+    "width": 210,
+    "height": 117
+   },
+   {
+    "file": "/assets/game/props/pottery-cave-3.png?v=3bfce6b575",
+    "width": 114,
+    "height": 82
+   }
+  ],
+  "star-fish": [
+   {
+    "file": "/assets/game/props/star-fish-0.png?v=cd45f88627",
+    "width": 434,
+    "height": 144
+   },
+   {
+    "file": "/assets/game/props/star-fish-1.png?v=181b8b1a88",
+    "width": 203,
+    "height": 93
+   }
+  ],
+  "sunken-treasure": [
+   {
+    "file": "/assets/game/props/sunken-treasure-0.png?v=f5ceaf104f",
+    "width": 379,
+    "height": 102
+   },
+   {
+    "file": "/assets/game/props/sunken-treasure-1.png?v=6f8d3124ae",
+    "width": 132,
+    "height": 106
+   },
+   {
+    "file": "/assets/game/props/sunken-treasure-2.png?v=4e45a0f8cd",
+    "width": 172,
+    "height": 108
+   }
+  ],
+  "shipwreck": []
+ },
+ "ui": {
+  "bamboo-frame": {
+   "file": "/assets/game/ui/bamboo-frame.png?v=720727d7cc",
+   "width": 557,
+   "height": 447,
+   "frames": 1
+  },
+  "shipwreck": {
+   "file": "/assets/game/bg-shipwreck.jpg?v=1544de252e",
+   "width": 640,
+   "height": 479,
+   "frames": 1
+  },
+  "champion": {
+   "file": "/assets/game/ui/champion.png?v=32bef0c323",
+   "width": 513,
+   "height": 520,
+   "frames": 1
+  },
+  "congratulations": {
+   "file": "/assets/game/ui/congratulations.png?v=679b86374e",
+   "width": 520,
+   "height": 352,
+   "frames": 1
+  },
+  "terminator": {
+   "file": "/assets/game/ui/terminator.png?v=350d744ddf",
+   "width": 519,
+   "height": 520,
+   "frames": 1
+  },
+  "speed-badge": {
+   "file": "/assets/game/ui/speed-badge.png?v=c47757f0ef",
+   "width": 520,
+   "height": 413,
+   "frames": 1
+  },
+  "number-0": {
+   "file": "/assets/game/ui/number-0.png?v=70d3c28a6f",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-1": {
+   "file": "/assets/game/ui/number-1.png?v=5f206b7eb9",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-2": {
+   "file": "/assets/game/ui/number-2.png?v=45a7c25b57",
+   "width": 258,
+   "height": 260,
+   "frames": 1
+  },
+  "number-3": {
+   "file": "/assets/game/ui/number-3.png?v=8065192044",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-4": {
+   "file": "/assets/game/ui/number-4.png?v=502c6d415d",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-5": {
+   "file": "/assets/game/ui/number-5.png?v=548d55839c",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-6": {
+   "file": "/assets/game/ui/number-6.png?v=893c5cc614",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-7": {
+   "file": "/assets/game/ui/number-7.png?v=726c4d83f9",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-8": {
+   "file": "/assets/game/ui/number-8.png?v=3e4d188822",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  },
+  "number-9": {
+   "file": "/assets/game/ui/number-9.png?v=5a4c150b30",
+   "width": 259,
+   "height": 260,
+   "frames": 1
+  }
+ },
+ "boss": {
+  "predator": {
+   "file": "/assets/game/boss/predator.png?v=79cbf24cd7",
+   "width": 220,
+   "height": 173,
+   "frames": 8
+  },
+  "royal": {
+   "file": "/assets/game/boss/royal.png?v=f4a37cfbaf",
+   "width": 211,
+   "height": 180,
+   "frames": 8
+  }
+ },
+ "audio": {
+  "eat": "/assets/game/audio/eat.mp3?v=04eef75af6",
+  "die": "/assets/game/audio/die.mp3?v=8db7786175",
+  "levelup": "/assets/game/audio/levelup.mp3?v=078790a63d",
+  "sizeup": "/assets/game/audio/sizeup.mp3?v=97e76ddd35",
+  "victory": "/assets/game/audio/victory.mp3?v=d5dd2370dc",
+  "gameover": "/assets/game/audio/gameover.mp3?v=0e7624fcd8",
+  "underwater": "/assets/game/audio/underwater.mp3?v=ab739ca382",
+  "fireworks": "/assets/game/audio/fireworks.mp3?v=c5ffb32c31"
+ }
+}

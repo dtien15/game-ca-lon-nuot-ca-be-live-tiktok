@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Game} from '../lib/game.mjs';
+import {EVOLUTION,evolutionFor,evolutionProgress} from '../lib/evolution.mjs';
+test('all new players start as the minnow regardless of randomness or legacy species arguments',()=>{for(const r of [0,.4,.99]){const g=new Game({},()=>r);const p=g.addPlayer('a','A',9);assert.equal(p.species,8);assert.equal(p.xp,0);assert.equal(p.shieldUntil,6);}});
+test('every XP boundary evolves to the exact next fish, never random',()=>{const g=new Game(),p=g.addPlayer('a','A');for(const t of EVOLUTION){if(t.xp){p.xp=t.xp-1;assert.equal(p.species,EVOLUTION[t.tier-2].species);g.grant(p,1);assert.equal(p.species,t.species);}assert.equal(evolutionFor(t.xp).tier,t.tier);}});
+test('large gift skips earned thresholds correctly and emits evolution feedback',()=>{const g=new Game();g.event({type:'gift',userId:'a',coins:100});const p=g.players.get('a');assert.equal(p.species,evolutionFor(3000).species);assert.ok(g.fx.some(f=>f.label.startsWith('TIẾN HÓA')));});
+test('lost XP and a new round cannot leave a higher species equipped',()=>{const g=new Game(),p=g.addPlayer('a','A');p.xp=15680;assert.equal(p.species,9);p.xp=0;assert.equal(p.species,8);p.xp=2000;g.newRound();assert.equal(p.species,8);assert.equal(p.xp,0);});
+test('demo does not grant random species or initial XP',()=>{const g=new Game();g.setDemo(true);for(const p of g.players.values()){assert.equal(p.species,8);assert.equal(p.xp,0);assert.equal(p.shieldUntil,6);}});
+test('snapshot carries the same evolution rules and next target as the server',()=>{const g=new Game(),p=g.addPlayer('a','A');p.xp=79;const s=g.snapshot();assert.equal(s.evolution.length,15);assert.equal(s.players[0].species,8);assert.equal(s.players[0].evolution.remainingXP,1);assert.equal(s.players[0].evolution.nextSpecies,0);assert.equal(evolutionProgress(999999).nextSpecies,null);});

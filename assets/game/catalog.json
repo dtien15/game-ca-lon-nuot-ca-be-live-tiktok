@@ -1,0 +1,480 @@
+{
+  "characters": [
+    {
+      "id": 0,
+      "slug": "angelfish",
+      "name": "Cá thiên thần",
+      "original": "angelfish",
+      "file": "/assets/game/angelfish.png?v=10c55167689f",
+      "portrait": "/assets/game/portrait-angelfish.png?v=10c55167689f",
+      "width": 125,
+      "height": 104,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/angelfish.png",
+      "sourceGrid": {
+        "x": 0,
+        "y": 212,
+        "cellWidth": 126,
+        "cellHeight": 106,
+        "frames": 15
+      },
+      "trim": [
+        0,
+        0,
+        125,
+        104
+      ]
+    },
+    {
+      "id": 1,
+      "slug": "anglerfish",
+      "name": "Cá cần câu",
+      "original": "anglerfish",
+      "file": "/assets/game/anglerfish.png?v=d4c49dea1e48",
+      "portrait": "/assets/game/portrait-anglerfish.png?v=d4c49dea1e48",
+      "width": 199,
+      "height": 151,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/anglerfish.png",
+      "sourceGrid": {
+        "x": 0,
+        "y": 362,
+        "cellWidth": 201,
+        "cellHeight": 181,
+        "frames": 15
+      },
+      "trim": [
+        1,
+        20,
+        200,
+        171
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "barracuda",
+      "name": "Cá nhồng",
+      "original": "barracuda",
+      "file": "/assets/game/barracuda.png?v=e9fbdd528728",
+      "portrait": "/assets/game/portrait-barracuda.png?v=e9fbdd528728",
+      "width": 248,
+      "height": 117,
+      "frames": 14,
+      "sourceFile": "/assets/feeding-frenzy/characters/barracuda.png",
+      "sourceGrid": {
+        "x": 0,
+        "y": 121,
+        "cellWidth": 271,
+        "cellHeight": 121,
+        "frames": 14
+      },
+      "trim": [
+        0,
+        0,
+        248,
+        117
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "jellyfish",
+      "name": "Sứa vàng",
+      "original": "jellyfish",
+      "file": "/assets/game/jellyfish.png?v=225c2e4888f0",
+      "portrait": "/assets/game/portrait-jellyfish.png?v=225c2e4888f0",
+      "width": 75,
+      "height": 200,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/jellyfish.png",
+      "sourceGrid": {
+        "x": 0,
+        "y": 0,
+        "cellWidth": 76,
+        "cellHeight": 201,
+        "frames": 15
+      },
+      "trim": [
+        0,
+        0,
+        75,
+        200
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "john-dory",
+      "name": "Cá mặt quỷ",
+      "original": "john-dory",
+      "file": "/assets/game/john-dory.png?v=9fde786f11dc",
+      "portrait": "/assets/game/portrait-john-dory.png?v=9fde786f11dc",
+      "width": 165,
+      "height": 170,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/john-dory.png",
+      "sourceGrid": {
+        "x": 100,
+        "y": 181,
+        "cellWidth": 181,
+        "cellHeight": 181,
+        "frames": 15
+      },
+      "trim": [
+        2,
+        6,
+        167,
+        176
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "lionfish",
+      "name": "Cá sư tử",
+      "original": "lionfish",
+      "file": "/assets/game/lionfish.png?v=5525e1f16e44",
+      "portrait": "/assets/game/portrait-lionfish.png?v=5525e1f16e44",
+      "width": 177,
+      "height": 155,
+      "frames": 14,
+      "sourceFile": "/assets/feeding-frenzy/characters/lionfish.png",
+      "sourceGrid": {
+        "x": 100,
+        "y": 322,
+        "cellWidth": 181,
+        "cellHeight": 161,
+        "frames": 14
+      },
+      "trim": [
+        2,
+        3,
+        179,
+        158
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "marlin",
+      "name": "Cá kiếm",
+      "original": "marlin",
+      "file": "/assets/game/marlin.png?v=070d9da9fccb",
+      "portrait": "/assets/game/portrait-marlin.png?v=070d9da9fccb",
+      "width": 250,
+      "height": 155,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/marlin.png",
+      "sourceGrid": {
+        "x": 107,
+        "y": 176,
+        "cellWidth": 251,
+        "cellHeight": 176,
+        "frames": 15
+      },
+      "trim": [
+        0,
+        12,
+        250,
+        167
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "mermaid",
+      "name": "Nàng tiên cá",
+      "original": "mermaid",
+      "file": "/assets/game/mermaid.png?v=b6761290f8f4",
+      "portrait": "/assets/game/portrait-mermaid.png?v=b6761290f8f4",
+      "width": 300,
+      "height": 93,
+      "frames": 10,
+      "sourceFile": "/assets/feeding-frenzy/characters/mermaid.png",
+      "sourceGrid": {
+        "x": 0,
+        "y": 0,
+        "cellWidth": 301,
+        "cellHeight": 101,
+        "frames": 10
+      },
+      "trim": [
+        0,
+        5,
+        300,
+        98
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "minnow",
+      "name": "Cá nhỏ",
+      "original": "minnow",
+      "file": "/assets/game/minnow.png?v=89714eba3f9a",
+      "portrait": "/assets/game/portrait-minnow.png?v=89714eba3f9a",
+      "width": 63,
+      "height": 37,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/minnow.png",
+      "sourceGrid": {
+        "x": 0,
+        "y": 0,
+        "cellWidth": 66,
+        "cellHeight": 49,
+        "frames": 15
+      },
+      "trim": [
+        0,
+        3,
+        63,
+        40
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "orca",
+      "name": "Cá voi sát thủ",
+      "original": "orca",
+      "file": "/assets/game/orca.png?v=3c3f403a806d",
+      "portrait": "/assets/game/portrait-orca.png?v=3c3f403a806d",
+      "width": 235,
+      "height": 109,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/orca.png",
+      "sourceGrid": {
+        "x": 100,
+        "y": 242,
+        "cellWidth": 241,
+        "cellHeight": 121,
+        "frames": 15
+      },
+      "trim": [
+        0,
+        8,
+        235,
+        117
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "oyster",
+      "name": "Sò ngọc trai",
+      "original": "oyster",
+      "file": "/assets/game/oyster.png?v=ec1d2f49600a",
+      "portrait": "/assets/game/portrait-oyster.png?v=ec1d2f49600a",
+      "width": 96,
+      "height": 100,
+      "frames": 5,
+      "sourceFile": "/assets/feeding-frenzy/characters/oyster.png",
+      "sourceGrid": {
+        "x": 0,
+        "y": 0,
+        "cellWidth": 101,
+        "cellHeight": 101,
+        "frames": 5
+      },
+      "trim": [
+        4,
+        0,
+        100,
+        100
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "parrotfish",
+      "name": "Cá vẹt",
+      "original": "parrotfish",
+      "file": "/assets/game/parrotfish.png?v=ca336e00bf29",
+      "portrait": "/assets/game/portrait-parrotfish.png?v=ca336e00bf29",
+      "width": 200,
+      "height": 135,
+      "frames": 14,
+      "sourceFile": "/assets/feeding-frenzy/characters/parrotfish.png",
+      "sourceGrid": {
+        "x": 97,
+        "y": 146,
+        "cellWidth": 201,
+        "cellHeight": 146,
+        "frames": 14
+      },
+      "trim": [
+        0,
+        8,
+        200,
+        143
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "pufferfish",
+      "name": "Cá nóc",
+      "original": "pufferfish",
+      "file": "/assets/game/pufferfish.png?v=a215d67a35a1",
+      "portrait": "/assets/game/portrait-pufferfish.png?v=a215d67a35a1",
+      "width": 183,
+      "height": 120,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/pufferfish.png",
+      "sourceGrid": {
+        "x": 122,
+        "y": 413,
+        "cellWidth": 191,
+        "cellHeight": 121,
+        "frames": 15
+      },
+      "trim": [
+        7,
+        0,
+        190,
+        120
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "shark",
+      "name": "Cá mập",
+      "original": "shark",
+      "file": "/assets/game/shark.png?v=d22275549733",
+      "portrait": "/assets/game/portrait-shark.png?v=d22275549733",
+      "width": 362,
+      "height": 127,
+      "frames": 14,
+      "sourceFile": "/assets/feeding-frenzy/characters/shark.png",
+      "sourceGrid": {
+        "x": 100,
+        "y": 141,
+        "cellWidth": 376,
+        "cellHeight": 141,
+        "frames": 14
+      },
+      "trim": [
+        8,
+        5,
+        370,
+        132
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "surgeonfish",
+      "name": "Cá đuôi gai",
+      "original": "surgeonfish",
+      "file": "/assets/game/surgeonfish.png?v=5b07f0214748",
+      "portrait": "/assets/game/portrait-surgeonfish.png?v=5b07f0214748",
+      "width": 164,
+      "height": 91,
+      "frames": 14,
+      "sourceFile": "/assets/feeding-frenzy/characters/surgeonfish.png",
+      "sourceGrid": {
+        "x": 86,
+        "y": 106,
+        "cellWidth": 171,
+        "cellHeight": 106,
+        "frames": 14
+      },
+      "trim": [
+        1,
+        9,
+        165,
+        100
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "tuna",
+      "name": "Cá ngừ",
+      "original": "tuna",
+      "file": "/assets/game/tuna.png?v=e78345e09572",
+      "portrait": "/assets/game/portrait-tuna.png?v=e78345e09572",
+      "width": 234,
+      "height": 120,
+      "frames": 15,
+      "sourceFile": "/assets/feeding-frenzy/characters/tuna.png",
+      "sourceGrid": {
+        "x": 100,
+        "y": 121,
+        "cellWidth": 241,
+        "cellHeight": 121,
+        "frames": 15
+      },
+      "trim": [
+        2,
+        0,
+        236,
+        120
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "anglerfish-feeding-frenzy-2",
+      "name": "Cá cần câu II",
+      "original": "anglerfish-feeding-frenzy-2",
+      "file": "/assets/game/anglerfish-feeding-frenzy-2.png?v=6658d2bbe0f6",
+      "portrait": "/assets/game/portrait-anglerfish-feeding-frenzy-2.png?v=6658d2bbe0f6",
+      "width": 216,
+      "height": 182,
+      "frames": 13,
+      "sourceFile": "/assets/feeding-frenzy/characters/anglerfish-feeding-frenzy-2.png",
+      "sourceGrid": {
+        "x": 130,
+        "y": 500,
+        "cellWidth": 227,
+        "cellHeight": 250,
+        "frames": 13
+      },
+      "trim": [
+        6,
+        32,
+        222,
+        214
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "humphead-wrasse",
+      "name": "Cá bàng chài",
+      "original": "humphead-wrasse",
+      "file": "/assets/game/humphead-wrasse.png?v=7632e15c930f",
+      "portrait": "/assets/game/portrait-humphead-wrasse.png?v=7632e15c930f",
+      "width": 270,
+      "height": 132,
+      "frames": 14,
+      "sourceFile": "/assets/feeding-frenzy/characters/humphead-wrasse.png",
+      "sourceGrid": {
+        "x": 111,
+        "y": 292,
+        "cellWidth": 277,
+        "cellHeight": 146,
+        "frames": 14
+      },
+      "trim": [
+        4,
+        1,
+        274,
+        133
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "slug": "big-ridge",
+      "file": "/assets/game/bg-big-ridge.jpg"
+    },
+    {
+      "slug": "deep-sea",
+      "file": "/assets/game/bg-deep-sea.jpg"
+    },
+    {
+      "slug": "lost-city",
+      "file": "/assets/game/bg-lost-city.jpg"
+    },
+    {
+      "slug": "pottery-cave",
+      "file": "/assets/game/bg-pottery-cave.jpg"
+    },
+    {
+      "slug": "star-fish",
+      "file": "/assets/game/bg-star-fish.jpg"
+    },
+    {
+      "slug": "sunken-treasure",
+      "file": "/assets/game/bg-sunken-treasure.jpg"
+    }
+  ]
+}

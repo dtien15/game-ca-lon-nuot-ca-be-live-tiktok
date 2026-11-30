@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Game} from '../lib/game.mjs';
+import {BOSS_TYPES,hitBoss,updateBoss} from '../lib/bosses.mjs';
+import {EVOLUTION} from '../lib/evolution.mjs';
+const setup=()=>{const g=new Game({teamMode:false},()=>.5);const p=g.addPlayer('a','A');g.time=31;p.shieldUntil=0;p.x=540;p.y=600;return {g,p};};
+const arrive=(g,key)=>{const b=g.spawnBoss(key);g.time=b.introUntil;b.y=600;return b;};
+test('jellyfish, oyster and mermaid are never evolution tiers',()=>{for(const species of [3,7,10]){assert.ok(BOSS_TYPES.some(b=>b.species===species));assert.ok(!EVOLUTION.some(t=>t.species===species));}});
+test('the boss arrives with the third act and the cycle visits all five',()=>{
+ const {g}=setup();g.remaining=g.settings.roundSeconds*.55;g.tick(.05);assert.equal(g.boss,null);g.remaining=g.settings.roundSeconds*.53;g.tick(.05);assert.equal(g.boss.key,'oyster');
+ const seen=[g.boss.key];for(let i=0;i<4;i++){g.boss=null;seen.push(g.spawnBoss().key);}assert.deepEqual(seen,BOSS_TYPES.map(b=>b.key));
+ g.newRound();assert.equal(g.boss,null);
+});
+test('automatic boss can be disabled',()=>{const {g}=setup();g.settings.bossAuto=false;g.remaining=10;g.tick(.05);assert.equal(g.boss,null);});
+test('boss HP scales with the room and only one boss exists',()=>{const {g}=setup();const b=g.spawnBoss('mermaid');assert.equal(b.maxHP,1509);g.addPlayer('b','B');assert.equal(g.spawnBoss('jellyfish'),b);assert.ok(g.snapshot().boss.damageLeaders);});
+test('nothing hurts the boss or the fish while it is arriving',()=>{const {g,p}=setup();const b=g.spawnBoss('mermaid');assert.equal(hitBoss(g,p,500,true),false);updateBoss(g,.1);assert.equal(p.bossHP,100);assert.equal(b.hp,b.maxHP);});
+test('bite range, cadence and oyster armour are enforced',()=>{const {g,p}=setup();const b=arrive(g,'oyster');p.x=60;assert.equal(hitBoss(g,p,100),false);p.x=540;b.open=false;assert.ok(hitBoss(g,p,100));assert.equal(b.maxHP-b.hp,35);assert.equal(hitBoss(g,p,100),false);g.time+=1.1;b.open=true;assert.ok(hitBoss(g,p,100));assert.equal(b.maxHP-b.hp,135);});
+test('gifts damage the boss once, from anywhere, and respect duplicate event ids',()=>{const {g,p}=setup();const b=arrive(g,'mermaid');p.x=60;const e={type:'gift',userId:p.id,coins:1,eventId:'gift-1'};g.event(e);assert.ok(b.hp<b.maxHP);const once=b.hp;g.event(e);assert.equal(b.hp,once);});
+test('one gift cannot delete a boss outright',()=>{const {g,p}=setup();const b=arrive(g,'megalodon');g.event({type:'gift',userId:p.id,coins:100000});assert.ok(g.boss);assert.ok(b.hp>=b.maxHP*.75);});
+test('phases advance as health falls',()=>{const {g,p}=setup();const b=arrive(g,'predator');b.hp=Math.ceil(b.maxHP*.67);hitBoss(g,p,200,true);assert.equal(b.phase,2);b.hp=Math.ceil(b.maxHP*.34);hitBoss(g,p,200,true);assert.equal(b.phase,3);});
+test('defeat rewards contributors only, including respawning allies',()=>{const {g,p}=setup();const ally=g.addPlayer('b','B'),spectator=g.addPlayer('c','C');const b=arrive(g,'mermaid');assert.ok(hitBoss(g,ally,200,true));ally.deadUntil=g.time+3;b.hp=1;assert.ok(hitBoss(g,p,10,true));assert.equal(g.boss,null);assert.ok(p.xp>0);assert.ok(ally.xp>0);assert.equal(spectator.xp,0);assert.equal(g.bossResult.participants,2);assert.ok(g.cues.some(c=>c.kind==='bossDown'&&c.top.length===2));assert.equal(hitBoss(g,p,10,true),false);});
+test('attacks are telegraphed, can be blocked by shields, and freeze when paused',()=>{const {g,p}=setup();const b=arrive(g,'oyster');b.nextAttack=g.time+100;p.bossHP=20;b.attacks.push({id:1,shape:'circle',x:p.x,y:p.y,r:200,damage:45,startedAt:g.time,at:g.time+.1});g.paused=true;g.tick(.2);assert.equal(p.deadUntil,0);g.paused=false;p.guardUntil=g.time+5;updateBoss(g,.2);g.time+=.2;updateBoss(g,.05);assert.ok(p.bossHP>=20);assert.equal(p.deadUntil,0);
+ p.guardUntil=0;p.bossHP=20;b.attacks.push({id:2,shape:'line',x:p.x-100,y:p.y,x2:p.x+100,y2:p.y,w:100,damage:45,startedAt:g.time,at:g.time});updateBoss(g,.05);assert.ok(p.deadUntil>g.time);assert.ok(p.shieldUntil>p.deadUntil);});
+test('every boss runs its whole kit without invalid state',()=>{for(const {key}of BOSS_TYPES){const g=new Game({bossToughness:4},((s)=>()=>((s=(s*16807)%2147483647)/2147483647))(7));g.setDemo(true);for(let i=0;i<200;i++)g.tick(.05);const b=g.spawnBoss(key);b.hp=b.maxHP*.3;b.phase=3;let attacks=0;for(let i=0;i<500&&g.boss;i++){b.hp=b.maxHP*.3;g.tick(.05);attacks+=g.boss?.attacks.length??0;assert.ok(!g.boss||(Number.isFinite(g.boss.x)&&Number.isFinite(g.boss.hp)));}assert.ok(attacks>0,key);for(const p of g.players.values())assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.xp),key);}});
+test('escape gives no reward, costs EXP, and round end removes the boss',()=>{const {g,p}=setup();p.xp=1000;const b=arrive(g,'mermaid');b.expiresAt=g.time;updateBoss(g,.1);assert.equal(g.boss,null);assert.equal(p.xp,900);assert.equal(p.score,0);g.spawnBoss('jellyfish');g.endRound();assert.equal(g.boss,null);});
+test('boss command targets the boss without changing the evolution species',()=>{const {g,p}=setup();g.spawnBoss('mermaid');g.event({type:'comment',userId:'a',comment:'danh'});assert.equal(p.mode,'boss');assert.equal(p.species,8);});

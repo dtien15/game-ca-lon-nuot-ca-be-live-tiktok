@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {setTimeout as delay} from 'node:timers/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+test('HTTP server serves assets, shares authoritative state and rejects foreign writes',async t=>{
+ const port=33219;const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),DATA_DIR:path.join(tmpdir(),`ocean-arena-test-${process.pid}`)},stdio:'pipe'});t.after(()=>child.kill());let output='';child.stdout.on('data',d=>output+=d);child.stderr.on('data',d=>output+=d);
+ const base=`http://127.0.0.1:${port}`;let started=false;for(let i=0;i<50;i++){try{const r=await fetch(base+'/api/state');if(r.ok){started=true;break;}}catch{}await delay(100);}assert.ok(started,output);
+ assert.equal((await fetch(base)).status,200);assert.equal((await fetch(base+'/overlay')).status,200);
+ const cat=await fetch(base+'/assets/game/catalog.json').then(r=>r.json());assert.equal(cat.characters.length,18);assert.equal(cat.backgrounds.length,6);
+ for(const a of [...cat.characters,...cat.backgrounds]){const r=await fetch(base+a.file);assert.equal(r.status,200,a.file);assert.ok(Number(r.headers.get('content-length'))>100);}
+ const post=(route,body,headers={})=>fetch(base+route,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+ const denied=await post('/api/event',{type:'gift',userId:'a'},{Origin:'https://evil.example'});assert.equal(denied.status,403);
+ assert.equal((await post('/api/event',{type:'member',userId:'alice',nickname:'Alice'})).status,200);
+ assert.equal((await post('/api/action',{action:'boss',key:'mermaid'})).status,200);
+ const bossState=await fetch(base+'/api/state').then(r=>r.json());assert.equal(bossState.boss.key,'mermaid');assert.equal(bossState.bossTypes.length,5);
+ const extra=await fetch(base+'/assets/game/extra.json').then(r=>r.json());
+ const files=[...Object.values(extra.audio),...Object.values(extra.anims).flatMap(a=>Object.values(a).map(v=>v.file)),...['fx','items','ui','boss'].flatMap(k=>Object.values(extra[k]).map(v=>v.file)),...Object.values(extra.props).flat().map(v=>v.file),'/assets/game/voice/boss.mp3'];
+ for(const file of files)assert.equal((await fetch(base+file,{method:'HEAD'})).status,200,file);
+ for(const script of ['renderer','assets','fx','hud','audio','clarity','draw-boss','draw-extras','layout','labels','ui','gift-picker','rules-ui','play-controls','overlay','app'])assert.equal((await fetch(`${base}/${script}.js`)).status,200,script);
+ assert.equal((await post('/api/action',{action:'hazard',key:'mines'})).status,200);
+ assert.ok((await fetch(base+'/api/profiles').then(r=>r.json())).kings);
+ const library=await fetch(base+'/api/gifts').then(r=>r.json());assert.ok(library.gifts.length>400);assert.equal((await fetch(base+'/logo.webp')).status,200);
+ const {rules}=await fetch(base+'/api/rules').then(r=>r.json());assert.equal(rules.length,13);
+ assert.equal((await post('/api/rules',{rules:[...rules,rules[0]]})).status,400);
+ assert.equal((await post('/api/rules',{rules:[{source:'gift',giftId:'5655',action:'magnet'}]})).status,200);
+ assert.equal((await post('/api/event',{type:'gift',userId:'rose',giftId:'5655',coins:9999,repeatCount:2})).status,200);
+ const after=await fetch(base+'/api/state').then(r=>r.json()),sender=after.players.find(p=>p.id==='test-rose');assert.equal(sender.coins,2);assert.ok(sender.magnetUntil>0);assert.equal(after.guide[0].name,'Rose');assert.equal(after.stats.gifts,0);
+ assert.equal((await post('/api/event',{type:'gift',userId:'x',giftId:'1'})).status,400);
+ assert.equal((await post('/api/gifts/refresh',{})).status,400);
+ assert.equal((await post('/api/event',{type:'gift',userId:'alice',coins:10})).status,200);
+ assert.equal((await post('/api/control',{id:'test-alice',command:'luot'})).status,200);
+ assert.equal((await post('/api/control',{id:'test-alice',command:'gift'})).status,200);
+ assert.equal((await post('/api/control',{id:'missing',command:'san'})).status,400);
+ // Paused, so the fish cannot eat between the two reads.
+ assert.equal((await post('/api/action',{action:'pause'})).status,200);
+ const a=await fetch(base+'/api/state').then(r=>r.json()),b=await fetch(base+'/api/state').then(r=>r.json());assert.equal(a.players[0].id,'test-alice');assert.ok(a.players[0].xp>=180);assert.equal(a.players[0].xp,b.players[0].xp);
+ assert.equal((await post('/api/connect',{username:'bad url'})).status,400);const failed=await fetch(base+'/api/state').then(r=>r.json());assert.equal(failed.live.state,'offline');
+ assert.equal((await fetch(base+'/server.mjs')).status,404);assert.equal((await fetch(base+'/%2e%2e%2fpackage.json')).status,403);
+});

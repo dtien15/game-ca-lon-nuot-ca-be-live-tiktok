@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Game,giftTier,ACTS} from '../lib/game.mjs';
+import {Profiles} from '../lib/profiles.mjs';
+import {HAZARDS} from '../lib/events.mjs';
+const rng=(s=11)=>()=>((s=(s*16807)%2147483647)/2147483647);
+const pair=()=>{const g=new Game({},rng());const a=g.addPlayer('a','A'),b=g.addPlayer('b','B');g.time=31;a.shieldUntil=b.shieldUntil=0;return {g,a,b};};
+test('newcomers fill the smaller side and team mates never eat each other',()=>{const {g,a,b}=pair();assert.notEqual(a.team,b.team);a.xp=10000;assert.ok(g.canEat(a,b));b.team=a.team;assert.equal(g.canEat(a,b),false);});
+test('comment 1 or 2 picks a side once per round',()=>{const g=new Game();g.event({type:'comment',userId:'a',comment:'2'});const p=g.players.get('a');assert.equal(p.team,'orca');g.time=10;g.event({type:'comment',userId:'a',comment:'1'});assert.equal(p.team,'orca');g.newRound();g.event({type:'comment',userId:'a',comment:'1'});assert.equal(p.team,'shark');});
+test('gift tiers match their coin thresholds',()=>{assert.deepEqual([1,2,4,5,7,8,9,10,500].map(c=>giftTier(c).tier),[1,2,2,3,3,4,4,5,5]);});
+test('gift forms: giant at 5, guardian at 8, megalodon at 10',()=>{const {g,a,b}=pair();g.event({type:'gift',userId:'a',coins:5});assert.ok(a.giantUntil>g.time);assert.equal(g.allies.length,0);g.event({type:'gift',userId:'a',coins:8});assert.equal(g.allies.length,1);g.event({type:'gift',userId:'a',coins:10});assert.ok(a.megaUntil>g.time);b.xp=900000;a.eatAfter=0;assert.ok(g.canEat(a,b),'megalodon eats anyone');assert.equal(g.canEat(b,a),false);assert.ok(g.cues.filter(c=>c.kind==='gift').length===3);assert.equal(a.coins,23);});
+test('guardians hunt the other side and credit their owner',()=>{const {g,a,b}=pair();g.event({type:'gift',userId:'a',coins:8});const ally=g.allies[0];b.guardUntil=b.shieldUntil=0;ally.x=b.x;ally.y=b.y;const kills=a.kills;g.updateAllies(.05,[a,b]);assert.ok(b.deadUntil>g.time);assert.equal(a.kills,kills+1);});
+test('team likes charge an ultimate for that side only',()=>{const {g,a,b}=pair();g.settings.teamGoal=50;g.event({type:'like',userId:'a',count:30});g.event({type:'like',userId:'a',count:30});assert.ok(a.guardUntil>g.time);assert.equal(b.guardUntil,0);assert.ok(g.cues.some(c=>c.kind==='ult'));});
+test('three small enemies bite a giant together',()=>{const g=new Game({},rng());const big=g.addPlayer('big','Big');big.team='shark';big.xp=3000;big.x=500;big.y=600;const pack=[0,1,2].map(i=>{const p=g.addPlayer('s'+i,'S'+i);p.team='orca';p.x=500+i*20;p.y=640;return p;});g.time=31;for(const p of [big,...pack])p.shieldUntil=0;g.swarm([big,...pack]);assert.ok(big.xp<3000);assert.ok(pack.every(p=>p.xp>0));});
+test('the round moves through four acts and shrinks the sea at the end',()=>{const g=new Game({roundSeconds:100,bossAuto:false},rng());g.addPlayer('a','A');const seen=[];for(let i=0;i<990;i++){g.tick(.1);if(!seen.includes(g.act))seen.push(g.act);}assert.deepEqual(seen,ACTS.map((_,i)=>i));assert.ok(g.bounds.left>150);});
+test('every hazard runs and expires safely',()=>{for(const key of Object.keys(HAZARDS)){const g=new Game({},rng());g.setDemo(true);for(let i=0;i<150;i++)g.tick(.05);assert.ok(g.startHazard(key),key);for(let i=0;i<450;i++)g.tick(.05);assert.ok(!g.hazard||g.hazard.key!==key||g.time<g.hazard.until);for(const p of g.players.values())assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.xp)&&p.xp>=0,key);}});
+test('pickups grant their effect once',()=>{const {g,a}=pair();a.x=400;a.y=600;g.nextPickup=999;g.items=[{id:1,kind:'double',x:400,y:600,until:99}];g.tick(.05);assert.ok(a.doubleUntil>g.time);assert.equal(g.items.length,0);const before=a.score;g.grant(a,10);assert.equal(a.score-before,20);});
+test('profiles keep long-term records, skip bots and reset the daily board',()=>{
+ let now=new Date(2026,0,1);const profiles=new Profiles({},()=>now);const g=new Game({},rng());g.profiles=profiles;g.event({type:'gift',userId:'real',nickname:'Real',coins:200});g.addPlayer('demo-0','Bot');g.grant(g.players.get('demo-0'),50);g.endRound();
+ assert.equal(profiles.get('demo-0'),null);const r=profiles.get('real');assert.equal(r.coins,200);assert.equal(r.rounds,1);assert.equal(g.summary.daily.gifters[0].id,'real');
+ const restored=new Profiles(JSON.parse(JSON.stringify(profiles)),()=>now);assert.equal(restored.get('real').score,r.score);now=new Date(2026,0,2);assert.equal(restored.summary().kings.length,0);assert.equal(restored.summary().legends.length,1);
+ g.newRound();assert.equal(g.players.get('real').permLevel,4);
+});

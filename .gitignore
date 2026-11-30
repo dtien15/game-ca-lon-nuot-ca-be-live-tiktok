@@ -1,0 +1,12 @@
+node_modules/
+# Dữ liệu máy của bạn, gồm cả hồ sơ trình duyệt (có thể chứa cookie)
+data/
+_backup*/
+# Bản nén tải về, game không dùng tới
+assets/feeding-frenzy-full-assets.zip
+.env
+.env.*
+.venv/
+__pycache__/
+*.log
+*.tmp

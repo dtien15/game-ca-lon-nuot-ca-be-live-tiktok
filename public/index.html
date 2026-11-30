@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Live · Cá lớn nuốt cá bé</title>
+<link rel="icon" type="image/webp" href="/logo.webp"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="navbar">
+ <a class="brand" href="/"><img src="/logo.webp" alt=""><span>TikTok Live<small>AI NGƠ</small></span></a>
+ <div class="navbar-right"><span class="status-pill" id="navStatus"><i></i><span>Đang tải…</span></span><button class="btn secondary" id="openGame" type="button" title="Mở màn hình game, có tiếng sẵn">Mở game ↗</button></div>
+</header>
+
+<aside class="sidebar">
+ <p class="sidebar-label">ĐIỀU KHIỂN</p>
+ <nav role="tablist" aria-label="Bảng điều khiển">
+  <button role="tab" data-tab="live"><svg viewBox="0 0 24 24"><path d="M12 3v5m-4-5v5m-3 0h14v3a7 7 0 0 1-7 7v4m-7-14v3a7 7 0 0 0 7 7"/></svg><span>Kết nối LIVE</span></button>
+  <button role="tab" data-tab="assets"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Assets</span></button>
+  <button role="tab" data-tab="rules"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-8 0v6"/></svg><span>Cài đặt tương tác</span></button>
+  <button role="tab" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg><span>Cài đặt game</span></button>
+  <button role="tab" data-tab="test"><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M8 14h8"/></svg><span>Kiểm thử</span></button>
+ </nav>
+ <p class="sidebar-footer"><i></i>TikTok Live Studio<small>Cá lớn nuốt cá bé</small></p>
+</aside>
+
+<div class="stale hidden" id="staleServer" role="alert"><b>Server đang chạy bản cũ.</b> Mở lại START-GAME.cmd (tải lại trang là chưa đủ).</div>
+
+<main>
+<!-- ───────── LIVE ───────── -->
+<section class="page" id="tab-live" role="tabpanel">
+ <h1>Kết nối LIVE</h1>
+ <section class="card">
+  <div class="card-head"><h2>Tài khoản TikTok</h2><span class="status-pill" id="cardStatus"><i></i><span>Đang tải…</span></span></div>
+  <p class="help" id="liveMessage">Chưa kết nối</p>
+  <label for="username">Username đang LIVE</label>
+  <div class="row"><input id="username" placeholder="@username" autocomplete="off" maxlength="64"><button class="btn primary" id="connect">Kết nối</button><button class="btn secondary" id="disconnect">Ngắt kết nối</button></div>
+ </section>
+ <section class="card">
+  <div class="card-head"><h2>Thống kê phiên</h2><button class="btn danger small" id="clear">Đặt lại game</button></div>
+  <div class="stats">
+   <div><span>Sự kiện</span><b data-stat="events">0</b></div><div><span>Lượt vào</span><b data-stat="members">0</b></div><div><span>Bình luận</span><b data-stat="chats">0</b></div>
+   <div><span>Quà tặng</span><b data-stat="gifts">0</b></div><div><span>Kim cương</span><b data-stat="diamonds">0</b></div><div><span>Tim</span><b data-stat="likes">0</b></div>
+  </div>
+ </section>
+ <div class="columns">
+  <section class="card">
+   <div class="card-head"><h2>Ván chơi</h2><span class="muted" id="roundBadge">Vòng 1</span></div>
+   <div class="round"><strong id="clock">04:00</strong><span class="muted" id="playerCount">0 người chơi</span></div>
+   <div class="row wrap"><button class="btn primary" id="autoPlay">▶ Cho game tự chơi</button><button class="btn secondary" id="pause">Tạm dừng</button><button class="btn secondary" id="newRound">Ván mới</button><button class="btn secondary" id="endRound">Chốt kết quả</button></div>
+   <p class="help" id="autoHint"></p>
+  </section>
+  <section class="card">
+   <div class="card-head"><h2>Đạo diễn trận đấu</h2></div>
+   <div class="row"><select id="bossSelect" aria-label="Chọn boss"><option value="">Boss: tự luân phiên</option><option value="oyster">Sò Ngọc Trai Đen</option><option value="jellyfish">Sứa Điện Khổng Lồ</option><option value="predator">Cá Quỷ Vực Sâu</option><option value="mermaid">Nàng Tiên Cá</option><option value="megalodon">Megalodon</option></select><button class="btn primary" id="spawnBoss">Gọi boss</button></div>
+   <p class="help" id="bossStatus"></p>
+   <div class="grid-3"><button class="btn secondary" id="rain">Mưa thức ăn</button><button class="btn secondary" data-hazard="treasure">Mưa kho báu</button><button class="btn secondary" data-hazard="mines">Thủy lôi</button><button class="btn secondary" data-hazard="whirl">Xoáy nước</button><button class="btn secondary" data-hazard="jelly">Đàn sứa</button><button class="btn secondary" data-hazard="ink">Mực đen</button></div>
+  </section>
+ </div>
+</section>
+
+<!-- ───────── ASSETS ───────── -->
+<section class="page" id="tab-assets" role="tabpanel" hidden>
+ <h1>Assets</h1>
+ <section class="card"><div class="card-head"><h2>Phông nền</h2><span class="muted">Bấm để chọn</span></div><div class="tiles wide" id="backgrounds"></div></section>
+ <section class="card"><div class="card-head"><h2>15 bậc cá</h2><a class="muted" href="/sprite-audit.html" target="_blank">Xem sprite gốc ↗</a></div><div class="tiles" id="characters"></div></section>
+ <section class="card"><div class="card-head"><h2>Boss</h2></div><div class="tiles" id="bossCharacters"></div></section>
+ <section class="card"><div class="card-head"><h2>Giọng đọc thông báo</h2><span class="muted">Bấm để nghe</span></div><div class="row wrap" id="voices"></div></section>
+</section>
+
+<!-- ───────── RULES ───────── -->
+<section class="page" id="tab-rules" role="tabpanel" hidden>
+ <div class="title-row"><h1>Cài đặt tương tác</h1><span class="save-state" id="ruleState">Tự lưu khi thay đổi</span></div>
+ <div class="toolbar">
+  <div class="segmented" id="sourceTabs"><button data-source="gift">Quà tặng</button><button data-source="chat">Bình luận</button><button data-source="like">Tim</button><button data-source="share">Chia sẻ</button><button data-source="follow">Theo dõi</button></div>
+  <label class="toggle inline" title="Quà chưa có luật vẫn có sức mạnh theo số xu"><input type="checkbox" class="switch" id="unmappedGifts"><span>Quà chưa gán: tự chia bậc theo xu</span></label>
+ </div>
+ <div class="rules-layout">
+  <section class="card rule-list">
+   <div class="card-head"><h2>Luật <span class="muted" id="ruleCount"></span></h2><button class="btn primary small" id="addRule">+ Thêm luật</button></div>
+   <input type="search" id="ruleSearch" placeholder="Tìm tên quà, số xu, từ khóa…" aria-label="Tìm luật">
+   <div id="ruleIndex"></div>
+   <div class="catalog-note"><span id="catalogStatus"></span><button class="btn secondary small" id="refreshGifts">Lấy quà từ phòng LIVE</button></div>
+  </section>
+  <section class="card rule-editor" id="ruleEditor"></section>
+ </div>
+</section>
+
+<!-- ───────── SETTINGS ───────── -->
+<section class="page" id="tab-settings" role="tabpanel" hidden>
+ <div class="title-row"><h1>Cài đặt game</h1><span class="save-state" id="saveState">Tự lưu khi thay đổi</span></div>
+ <form id="settingsForm">
+  <div class="columns">
+   <section class="card"><div class="card-head"><h2>Ván chơi</h2></div>
+    <div class="fields"><label>Thời gian một ván<select name="roundSeconds"><option value="180">3 phút</option><option value="240">4 phút</option><option value="300">5 phút</option><option value="420">7 phút</option></select></label><label>Độ khó boss<select name="bossToughness"><option value="0.6">Dễ</option><option value="1">Vừa</option><option value="1.6">Khó</option></select></label></div>
+    <label class="slider"><span>Số cá tối đa<output data-for="maxPlayers" data-unit=""></output></span><input name="maxPlayers" type="range" min="18" max="200" step="2"></label>
+    <label class="toggle"><span>Chia 2 phe<small>Comment 1 hoặc 2 để chọn</small></span><input name="teamMode" type="checkbox" class="switch"></label>
+    <label class="toggle"><span>Boss tự xuất hiện</span><input name="bossAuto" type="checkbox" class="switch"></label>
+    <label class="toggle"><span>Tự cho người xem vào game</span><input name="autoJoin" type="checkbox" class="switch"></label>
+   </section>
+   <section class="card"><div class="card-head"><h2>Âm thanh và hiển thị</h2></div>
+    <label class="slider"><span>Nhạc nền<output data-for="musicVolume" data-unit="%"></output></span><input name="musicVolume" type="range" min="0" max="100" step="5"></label>
+    <label class="slider"><span>Hiệu ứng<output data-for="sfxVolume" data-unit="%"></output></span><input name="sfxVolume" type="range" min="0" max="100" step="5"></label>
+    <label class="toggle"><span>Giọng đọc thông báo</span><input name="voice" type="checkbox" class="switch"></label>
+    <label class="toggle"><span>Bảng hướng dẫn cho khách<small>Cách chơi và quà, hiện dưới bảng điểm</small></span><input name="showGuide" type="checkbox" class="switch"></label>
+    <label class="slider"><span>Khoảng trống phía trên (avatar)<output data-for="safeTop" data-unit=" px"></output></span><input name="safeTop" type="range" min="0" max="300" step="10"></label>
+    <label class="field">Trang trí theo mùa<select name="season"><option value="auto">Tự bật (Noel từ 20/11 đến hết tháng 12)</option><option value="noel">Luôn bật Noel</option><option value="off">Tắt</option></select></label>
+    <label class="field">Phông nền<select name="background"><option value="auto">Tự đổi theo hồi</option><option value="big-ridge">Rạn san hô</option><option value="deep-sea">Biển sâu</option><option value="lost-city">Thành phố thất lạc</option><option value="pottery-cave">Hang gốm</option><option value="star-fish">Vịnh sao biển</option><option value="sunken-treasure">Kho báu đắm</option><option value="shipwreck">Xác tàu đắm</option></select></label>
+   </section>
+  </div>
+  <details class="card"><summary>Nâng cao</summary>
+   <div class="fields four"><label>Khiên người mới (giây)<input name="protectionSeconds" type="number" min="2" max="60"></label><label>Thời gian boss (giây)<input name="bossSeconds" type="number" min="30" max="180"></label><label>EXP / 4 tim<input name="likeXP" type="number" min="0" max="20"></label><label>EXP / bình luận<input name="commentXP" type="number" min="0" max="100"></label><label>EXP / chia sẻ<input name="shareXP" type="number" min="0" max="300"></label><label>EXP / xu quà<input name="giftXP" type="number" min="0" max="100"></label><label>Tim Tổng tấn công<input name="teamGoal" type="number" min="50" max="100000"></label><label>Mạnh hơn bao nhiêu thì ăn được<select name="eatRatio"><option value="1.05">5%</option><option value="1.15">15% (mặc định)</option><option value="1.3">30%</option><option value="1.5">50%</option><option value="2">100%</option></select></label></div>
+  </details>
+  <button class="btn secondary" type="button" id="resetSettings">Khôi phục mặc định</button>
+ </form>
+</section>
+
+<!-- ───────── TEST ───────── -->
+<section class="page" id="tab-test" role="tabpanel" hidden>
+ <div class="title-row"><h1>Kiểm thử</h1><span class="muted" id="sandboxHint"></span></div>
+ <div class="test-layout">
+  <section class="card preview">
+   <div class="card-head"><h2 id="stageMode">Phòng chờ</h2><div><button class="icon" id="sound" title="Bật âm thanh">♫</button><button class="icon" id="fullscreen" title="Toàn màn hình">⛶</button></div></div>
+   <div class="canvas-shell" id="canvasShell"><canvas id="game" width="1080" height="1920" aria-label="Màn hình game"></canvas><div class="loading" id="loading">Đang tải game…</div></div>
+  </section>
+  <div>
+   <section class="card">
+    <div class="card-head"><h2>Chạy phòng demo</h2><label class="toggle inline"><input type="checkbox" class="switch" id="demo"><span>18 cá máy</span></label></div>
+    <label for="testName">Tên người xem giả</label><input id="testName" value="Bạn của biển" maxlength="25">
+    <h3>Tặng quà TikTok</h3>
+    <div class="row"><button class="gift-choice" id="testGift" type="button"><span>Chọn món quà</span></button><input id="testRepeat" type="number" min="1" max="999" value="1" aria-label="Số lượng combo" title="Số lượng combo"><button class="btn primary" id="sendGift">Tặng thử</button></div>
+    <h3>Tương tác khác</h3>
+    <div class="grid-3"><button class="btn secondary" data-event="member">Vào phòng</button><button class="btn secondary" data-event="like">20 tim</button><button class="btn secondary" data-event="share">Chia sẻ</button><button class="btn secondary" data-event="follow">Theo dõi</button></div>
+    <div class="row spaced"><input id="testComment" placeholder="Bình luận: 1, 2, danh, luot…" maxlength="120" aria-label="Bình luận thử"><button class="btn secondary" id="sendComment">Gửi</button></div>
+   </section>
+   <section class="card"><div class="card-head"><h2>Điều khiển một con cá</h2></div><div id="fishControls"></div></section>
+  </div>
+ </div>
+</section>
+</main>
+
+<dialog id="giftDialog"><div class="card-head"><h2>Chọn quà TikTok</h2><button class="icon" data-close aria-label="Đóng">×</button></div><input type="search" id="giftSearch" placeholder="Tìm tên quà hoặc mã quà…" aria-label="Tìm quà"><div class="chips" id="giftPrices"></div><p class="help" id="giftNote"></p><div id="giftGrid"></div></dialog>
+<div id="toast" role="status" class="toast hidden"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

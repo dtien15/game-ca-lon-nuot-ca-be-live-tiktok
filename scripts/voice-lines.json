@@ -1,0 +1,21 @@
+{
+  "start": "Ván mới bắt đầu. Bình luận một hoặc hai để chọn phe!",
+  "boss": "Cảnh báo! Boss xuất hiện!",
+  "rage": "Cẩn thận! Boss nổi giận rồi!",
+  "bossDown": "Boss đã bị hạ! Quá đỉnh!",
+  "bossEscape": "Boss tẩu thoát mất rồi!",
+  "gift3": "Hóa khổng lồ!",
+  "gift4": "Đội hộ vệ xuất kích!",
+  "gift5": "Siêu cá mập giáng thế! Cảm ơn đại gia!",
+  "leader": "Thủ lĩnh đã bị hạ!",
+  "combo": "Săn liên hoàn!",
+  "storm": "Sóng gió nổi lên!",
+  "final": "Quyết chiến! Điểm nhân đôi!",
+  "rain": "Mưa thức ăn!",
+  "ultShark": "Phe cá mập tổng tấn công!",
+  "ultOrca": "Phe cá voi tổng tấn công!",
+  "winShark": "Phe cá mập chiến thắng!",
+  "winOrca": "Phe cá voi chiến thắng!",
+  "draw": "Hai phe hòa nhau!",
+  "winSolo": "Chúc mừng vua đại dương!"
+}
