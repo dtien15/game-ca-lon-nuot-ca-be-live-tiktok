@@ -51,6 +51,25 @@ export function drawHuntMark(r,s,x,y,radius,t){
  const c=r.ctx;c.save();c.setLineDash([18,10]);c.lineDashOffset=-t*60;c.beginPath();c.arc(x,y,radius*1.8,0,TAU);c.strokeStyle='#ffd15c';c.lineWidth=6;c.stroke();c.restore();
  r.pill(`TRUY NÃ +500 · ${Math.max(0,Math.ceil(s.hunt.until-s.time))}s`,x,y+radius*1.8+22,22,'#2a1a00','#ffd15cf2');
 }
+// The quiz board sits below the banners and above where TikTok comments usually cover.
+export function drawQuiz(r,s,t){
+ const q=s.quiz;if(!q||s.phase!=='playing')return;const c=r.ctx,y=r.layout.middle-175,rows=q.winners.length,height=q.done?150+Math.max(1,rows)*52:rows?312:250;
+ c.save();r.box(110,y,860,height,34,'#12082af2','#ffd23f');
+ if(!q.done){
+  r.stroked('⚡ GÕ CHỮ NHANH ⚡',540,y+40,36,'#ffd23f');
+  r.stroked(q.word,540,y+126,92+Math.sin(t*9)*4,'#ffffff');
+  const left=Math.max(0,q.until-s.time),ratio=clamp(left/15,0,1);
+  r.box(170,y+190,740,20,10,'#3a2a55');r.box(170,y+190,Math.max(4,740*ratio),20,10,ratio<.3?'#ff6b7d':'#7ef2c2');
+  r.text(`Gõ vào bình luận · 5 bạn nhanh nhất được thưởng · còn ${Math.ceil(left)}s`,540,y+232,25,'#d8ccf0','center',800);
+  // Winners appear as they come in.
+  q.winners.forEach((w,i)=>{const x=190+i*175;r.assets.avatar(c,w,x,y+274,24,i?'#d6e2ea':'#ffd15c');r.text(r.fit(`${i+1}. ${w.name}`,130,20),x+32,y+274,20,'#fff','left',800);});
+ }else{
+  r.stroked(rows?'🏆 NHANH TAY NHẤT':'HẾT GIỜ!',540,y+44,40,'#ffd23f');r.text(`Chữ: ${q.word} · ${q.correct} bạn gõ đúng`,540,y+96,26,'#d8ccf0','center',800);
+  if(!rows)r.text('Lượt sau nhanh tay nha!',540,y+156,30,'#fff','center',800);
+  q.winners.forEach((w,i)=>{const row=y+150+i*52;r.assets.avatar(c,w,260,row,22,i?'#d6e2ea':'#ffd15c');r.text(r.fit(`${i+1}. ${w.name}`,430,30),298,row,30,'#fff','left',800);r.text(`+${w.xp} EXP`,880,row,30,'#8cffb0','right',900);});
+ }
+ c.restore();
+}
 export function drawSnow(c,t){
  c.save();c.fillStyle='#ffffff';
  for(let i=0;i<60;i++){const speed=28+i%7*11,y=(i*337+t*speed)%1960-20,x=(i*617)%1080+Math.sin(t*.7+i)*28;c.globalAlpha=.3+(i%4)*.14;c.beginPath();c.arc(x,y,2+i%4*1.4,0,TAU);c.fill();}

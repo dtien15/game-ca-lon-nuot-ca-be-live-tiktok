@@ -3,7 +3,7 @@
 // at the top below TikTok's avatar bar; the sea fills everything under it.
 export const WIDTH=1080,HEIGHT=1920,WORLD_OFFSET=210;
 // Raise whenever server code changes, so the dashboard can tell an old process apart.
-export const BUILD=14;
+export const BUILD=17;
 export const HEADER_HEIGHT=104,STRIP_HEIGHT=64,GUIDE_HEIGHT=174;
 export const SAFE_LIMITS=Object.freeze({safeTop:[0,300]});
 export const DEFAULT_TOP=170;

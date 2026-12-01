@@ -1,5 +1,5 @@
 import {placeLabels} from './labels.js';
-import {drawHat,drawTrail,trailKey,drawBiteWarnings,drawHuntMark,drawSnow} from './draw-extras.js';
+import {drawHat,drawTrail,trailKey,drawBiteWarnings,drawHuntMark,drawSnow,drawQuiz} from './draw-extras.js';
 import {Assets,TAU,clamp,FONT} from './assets.js';
 import {Effects} from './fx.js';
 import {Sound} from './audio.js';
@@ -13,7 +13,7 @@ const ACT_TINT={feed:'rgba(0,60,80,0)',storm:'rgba(10,25,80,.18)',boss:'rgba(45,
 
 export class OceanRenderer {
  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.assets=new Assets();this.audio=new Sound(this.assets);this.fx=new Effects(this.assets);this.banners=new Banners();this.state=null;this.layout=layoutFor();this.catalog=null;this.connected=false;this.lastReceived=0;this.lastFrame=0;this.anim=new Map();this.bg={slug:null,previous:null,since:0};this.bubbles=Array.from({length:42},(_,i)=>({x:(i*317)%1080,y:(i*151)%1920,s:6+i%5*5,speed:22+i%23*2}));}
- async load(){this.catalog=await this.assets.load();this.audio.load();return this.catalog;}
+ async load(){this.catalog=await this.assets.load();this.audio.loadLines();this.audio.load();return this.catalog;}
  update(state){
   this.previous=this.state;this.state=state;this.lastReceived=performance.now();this.connected=true;
   if(!this.catalog)return;
@@ -63,6 +63,7 @@ export class OceanRenderer {
    if(s.phase==='playing'){drawBossHUD(this,s);this.status(s,t);drawStrip(this,s,t);drawGuide(this,s,t);drawCountdown(this,s);}
    if(s.phase==='results')drawResults(this,s,t);
    this.banners.draw(this,s,t);
+   drawQuiz(this,s,t);
   }
   const mid=L.middle;
   if(s&&!s.players.length){this.box(110,mid-165,860,330,36,'#042536e6','#88f7dc88');this.assets.portrait(c,8,540,mid-80,190,t);this.stroked('BẮT ĐẦU TỪ MỘT CHÚ CÁ NHỎ',540,mid+30,42,'#e5fff7');this.text('Comment 1 (Phe Cá Mập) hoặc 2 (Phe Cá Voi)',540,mid+95,29,'#bfe3ea','center',700);}

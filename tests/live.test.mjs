@@ -19,3 +19,9 @@ test('events without a sender are ignored and unsafe avatars are dropped',()=>{
  assert.equal(normalizeLiveEvent('like',{common,count:3}),null);
  assert.equal(normalizeLiveEvent('member',{user:{...user,avatarThumb:{urlList:['javascript:alert(1)']}}}).avatar,undefined);
 });
+
+test('connecting never asks for the paid room gift list, and errors are explained',async()=>{
+ const {liveOptions,describeLiveError}=await import('../lib/live.mjs');
+ assert.equal(liveOptions({}).enableExtendedGiftInfo,false);assert.equal(liveOptions({TIKTOK_SIGN_API_KEY:'k'}).signApiKey,'k');
+ assert.match(describeLiveError(Error('This endpoint requires a Business plan.')),/Euler/);assert.match(describeLiveError(Error("The requested user isn't online :(")),/chưa LIVE/);assert.equal(describeLiveError(Error('lạ')),'lạ');
+});

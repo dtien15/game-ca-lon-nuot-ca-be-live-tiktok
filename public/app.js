@@ -27,8 +27,8 @@ function populate(){
  const shipwreck=renderer.assets.meta('ui','shipwreck')?.file;
  const choices=[['auto','Tự đổi theo hồi',catalog.backgrounds[0].file],...[...$('[name=background]').options].slice(1).map(o=>[o.value,o.textContent,o.value==='shipwreck'?shipwreck:catalog.backgrounds.find(b=>b.slug===o.value)?.file])];
  $('#backgrounds').replaceChildren(...choices.map(([value,name,image])=>{const card=tile(name,'',image,'button');card.dataset.background=value;card.onclick=run(()=>api('settings',{background:value}));return card;}));
- const voices={start:'Bắt đầu ván',boss:'Boss xuất hiện',bossDown:'Hạ boss',gift3:'Hóa khổng lồ',gift4:'Hộ vệ',gift5:'Megalodon',leader:'Hạ thủ lĩnh',final:'Quyết chiến',rain:'Mưa thức ăn'};
- $('#voices').replaceChildren(...Object.entries(voices).map(([file,name])=>{const b=element('button','btn secondary small',`▶ ${name}`);b.type='button';b.onclick=()=>new Audio(`/assets/game/voice/${file}.mp3`).play().catch(()=>toast('Trình duyệt chặn phát tiếng',true));return b;}));
+ const names={start:'Bắt đầu ván',boss:'Boss tới',bossDown:'Hạ boss',gift3:'Hóa khổng lồ',gift5:'Megalodon',dragon:'Long Ngư',final:'Quyết chiến',winShark:'Phe thắng',tipEmpty:'Nhắc: phòng vắng',tipLike:'Nhắc: thả tim',tipWave:'Nhắc: Sóng Thần'};
+ fetch('/assets/game/voice/lines.json',{cache:'no-store'}).then(r=>r.json()).then(({lines})=>$('#voices').replaceChildren(...Object.entries(names).filter(([key])=>lines[key]).map(([key,name])=>{const b=element('button','btn secondary small',`▶ ${name}`);b.type='button';b.title=lines[key][0].text;b.onclick=()=>new Audio(lines[key][0].file).play().catch(()=>toast('Trình duyệt chặn phát tiếng',true));return b;}))).catch(()=>{});
 }
 
 // ───────── live state
@@ -46,7 +46,7 @@ function update(s){
  const auto=$('#autoPlay');auto.textContent=s.demo?'■ Dừng tự chơi':'▶ Cho game tự chơi';auto.classList.toggle('primary',!s.demo);auto.classList.toggle('danger',s.demo);auto.disabled=busy;
  $('#autoHint').textContent=busy?'Đang LIVE nên đã tắt chế độ tự chơi.':s.paused?'Game đang tạm dừng. Bấm Tiếp tục để chạy.':empty?'Phòng chưa có cá nên đồng hồ đứng yên.':s.demo?'Cá máy đang tự chơi: thả tim, bình luận và tặng quà theo luật của bạn.':'';
  $('#bossStatus').textContent=s.boss?`${s.boss.name} · ${Math.ceil(s.boss.hp)}/${s.boss.maxHP} HP · ${Math.ceil(s.boss.expiresAt-s.time)}s`:!s.settings.bossAuto?'Boss tự xuất hiện đang tắt':s.act.index<2?`Boss tự đến sau ${Math.max(0,Math.ceil(s.remaining-s.settings.roundSeconds*(1-s.acts[2].at)))}s`:'Ván này đã qua hồi boss';
- const idle=s.paused||s.phase!=='playing'||empty;$('#spawnBoss').disabled=idle||!!s.boss;for(const b of $$('[data-hazard],#rain'))b.disabled=idle;
+ const idle=s.paused||s.phase!=='playing'||empty;$('#spawnBoss').disabled=idle||!!s.boss;for(const b of $$('[data-hazard],#rain'))b.disabled=idle;$('#quizNow').disabled=idle||!!(s.quiz&&!s.quiz.done);
  $('#demo').checked=s.demo;$('#demo').disabled=busy;$('#stageMode').textContent=s.paused?'Tạm dừng':live.state==='connected'?'Đang live':s.phase==='results'?'Kết quả':s.demo?'Chơi thử':'Phòng chờ';
  for(const b of $$('[data-event],#sendComment,#sendGift'))b.disabled=busy;$('#sandboxHint').textContent=busy?'Đang LIVE. Đã tắt tương tác thử.':'';
  for(const t of $$('[data-background]'))t.classList.toggle('active',t.dataset.background===s.settings.background);
@@ -61,7 +61,7 @@ $('#connect').onclick=run(async()=>{const username=$('#username').value.trim();a
 $('#disconnect').onclick=run(()=>api('disconnect',{}));
 $('#autoPlay').onclick=run(async()=>{const enabled=!state?.demo;await action('demo',{enabled});if(enabled&&state?.paused)await action('pause');});
 $('#demo').onchange=run(()=>action('demo',{enabled:$('#demo').checked}));
-$('#pause').onclick=run(()=>action('pause'));$('#rain').onclick=run(()=>action('rain'));
+$('#pause').onclick=run(()=>action('pause'));$('#rain').onclick=run(()=>action('rain'));$('#quizNow').onclick=run(()=>action('quiz'));
 $('#newRound').onclick=run(async()=>{if(confirm('Bắt đầu vòng mới? EXP và lượt săn của vòng hiện tại sẽ đặt lại.'))await action('round');});
 $('#clear').onclick=run(async()=>{if(confirm('Xóa toàn bộ cá trong phòng, đặt lại thống kê và bắt đầu vòng mới?'))await action('clear');});
 $('#endRound').onclick=run(()=>action('end'));

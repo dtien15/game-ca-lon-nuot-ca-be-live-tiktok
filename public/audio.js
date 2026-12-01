@@ -1,5 +1,5 @@
-// Game audio: recorded samples, synthesized effects, a procedural score and the announcer.
-const VOICES=['start','boss','rage','bossDown','bossEscape','gift3','gift4','gift5','leader','combo','storm','final','rain','ultShark','ultOrca','winShark','winOrca','draw','winSolo'];
+// Game audio: recorded samples, synthesized effects, a procedural score and the MC.
+import {Announcer,lineFor} from './mc.js';
 // Minimum seconds between two plays of the same effect so crowds never turn into noise.
 const GAP={eat:.12,chompBig:.18,nibble:.3,like:.22,tick:.09,evolve:6,coin:.08,join:.5,dash:.25,hurt:.2,zap:.2,combo:.3,explosion:.16,bossHurt:.3,gift:.18,share:.4,pickup:.15,treasure:.5,dashBig:.3};
 const MOODS={
@@ -11,7 +11,7 @@ const MOODS={
 const freq=n=>440*2**((n-69)/12);
 
 export class Sound {
- constructor(assets){this.assets=assets;this.enabled=false;this.context=null;this.buffers=new Map();this.last=new Map();this.mood=null;this.step=0;this.nextNote=0;this.voiceQueue=[];this.voiceBusy=0;this.volume={music:.45,sfx:.8,voice:true};this.round=0;this.countdown=0;}
+ constructor(assets){this.assets=assets;this.enabled=false;this.context=null;this.buffers=new Map();this.last=new Map();this.mood=null;this.step=0;this.nextNote=0;this.mc=new Announcer();this.voice=null;this.lines=null;this.volume={music:.45,sfx:.8,voice:true};this.round=0;this.countdown=0;}
  ensure(){
   if(this.context)return this.context;
   const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;
@@ -24,7 +24,8 @@ export class Sound {
  load(){if(this.enabled){this.ensure();this.loadBuffers();}}
  async loadBuffers(){
   const a=this.context;if(!a||this.loading||!this.assets.extra)return;this.loading=true;
-  const files=[...Object.entries(this.assets.extra.audio),...VOICES.map(n=>[`voice-${n}`,`/assets/game/voice/${n}.mp3`])];
+  await this.loadLines();
+  const files=[...Object.entries(this.assets.extra.audio),...Object.values(this.lines??{}).flat().map(l=>[l.file,l.file])];
   await Promise.all(files.map(async([name,url])=>{try{const r=await fetch(url);if(r.ok)this.buffers.set(name,await a.decodeAudioData(await r.arrayBuffer()));}catch{}}));
   this.startAmbient();
  }
@@ -32,7 +33,7 @@ export class Sound {
   this.enabled=true;const a=this.ensure();if(!a)return false;a.resume().catch(()=>{});this.loadBuffers();
   this.timer??=setInterval(()=>this.schedule(),40);this.applyVolume();return true;
  }
- disable(){this.enabled=false;this.voiceQueue=[];this.context?.suspend().catch(()=>{});}
+ disable(){this.enabled=false;this.stopVoice();this.context?.suspend().catch(()=>{});}
  toggle(){if(this.enabled)this.disable();else this.enable();return this.enabled;}
  get blocked(){return this.enabled&&this.context?.state!=='running';}
  applyVolume(){if(!this.context)return;this.sfx.gain.value=this.volume.sfx;this.music.gain.value=this.volume.music*.5;this.ambient.gain.value=this.volume.music*.45;this.speech.gain.value=Math.min(1,this.volume.sfx+.25);}
@@ -82,42 +83,55 @@ export class Sound {
   }
  }
  roar(at=0){this.tone(120,1.6,{to:38,type:'sawtooth',gain:.45,at,attack:.12});this.tone(83,1.5,{to:31,type:'square',gain:.25,at,attack:.1});this.noise(1.5,{gain:.4,from:700,to:90,at});}
- say(name,priority=1){
-  if(!this.enabled||!this.volume.voice)return;
-  if(this.voiceQueue.length>=3){if(priority<2)return;this.voiceQueue.shift();}
-  this.voiceQueue.push({name,priority,at:performance.now()});
+ // The MC's lines and their on-screen wording, written by scripts/make_voice.py.
+ async loadLines(){
+  if(this.lines)return;
+  try{const r=await fetch('/assets/game/voice/lines.json',{cache:'no-store'});if(r.ok)this.lines=(await r.json()).lines;}catch{}
  }
+ say(key,variant){if(this.enabled&&this.volume.voice&&this.lines?.[key])this.mc.push(key,this.context.currentTime,variant);}
+ speak(now){
+  const line=this.mc.take(now);if(!line)return;
+  const takes=this.lines[line.key],take=takes[this.mc.pick(line,takes.length)],buffer=this.buffers.get(take.file);if(!buffer)return;
+  let wait=0;
+  // Fade the running line out before a big moment speaks, so two voices never overlap.
+  if(line.interrupt&&this.voice){const {source,gain}=this.voice;gain.gain.setTargetAtTime(0,now,.03);source.stop(now+.12);wait=.14;}
+  const a=this.context,source=a.createBufferSource(),gain=a.createGain();source.buffer=buffer;source.connect(gain);gain.connect(this.speech);source.start(now+wait);
+  this.voice={source,gain};this.mc.started(line,now,wait+buffer.duration);
+ }
+ stopVoice(){this.mc.clear();try{this.voice?.source.stop();}catch{}this.voice=null;}
  cue(q,state){
   if(!this.enabled||this.context?.state!=='running')return;
-  if(q.kind==='bossIntro'){this.play('siren');this.say('boss',3);}
-  else if(q.kind==='bossPhase'){this.roar();this.say('rage');}
-  else if(q.kind==='bossDown'){this.sample('victory',{gain:.8});this.sample('fireworks',{gain:.7,at:.2});this.say('bossDown',3);}
-  else if(q.kind==='bossEscape'){this.sample('die',{gain:.8});this.say('bossEscape',2);}
-  else if(q.kind==='gift'){const line={giant:'gift3',guardian:'gift4',megalodon:'gift5',dragon:'gift5',poseidon:'gift5',seagod:'gift5',rain:'rain',boss:'boss'}[q.action];if(line)this.say(line,q.tier>=5?3:1);else this.play('gift',q.tier);if(q.tier>=5){this.roar(.6);this.sample('fireworks',{gain:.9,at:1.3});}}
-  else if(q.kind==='leader'){this.sample('die',{gain:.6});this.say('leader',2);}
-  else if(q.kind==='combo')this.say('combo');
-  else if(q.kind==='act'){if(q.key==='storm'||q.key==='final'){this.roar();this.say(q.key,2);}}
-  else if(q.kind==='ult'){this.sample('levelup',{gain:.6});this.say(q.team==='shark'?'ultShark':'ultOrca',2);}
-  else if(q.kind==='rain'){this.sample('sizeup',{gain:.7});this.say('rain');}
-  else if(q.kind==='hazard')this.play('siren');
+  if(q.kind==='bossIntro')this.play('siren');
+  else if(q.kind==='bossPhase')this.roar();
+  else if(q.kind==='bossDown'){this.sample('victory',{gain:.8});this.sample('fireworks',{gain:.7,at:.2});}
+  else if(q.kind==='bossEscape')this.sample('die',{gain:.8});
+  else if(q.kind==='gift'){this.play('gift',q.tier);if(q.tier>=5){this.roar(.6);this.sample('fireworks',{gain:.9,at:1.3});}}
+  else if(q.kind==='leader')this.sample('die',{gain:.6});
+  else if(q.kind==='act'){if(q.key==='storm'||q.key==='final')this.roar();}
+  else if(q.kind==='ult')this.sample('levelup',{gain:.6});
   else if(q.kind==='tide'){this.roar();this.sample('levelup',{gain:.6});}
-  else if(q.kind==='hunt'){this.play('siren');this.say('leader',2);}
-  else if(q.kind==='victory'){this.voiceQueue=[];this.sample('victory',{gain:.9});this.sample('fireworks',{gain:.7,at:1.2});this.say(!state.settings.teamMode?'winSolo':q.winner==='shark'?'winShark':q.winner==='orca'?'winOrca':'draw',3);}
+  else if(q.kind==='hunt'||q.kind==='hazard')this.play('siren');
+  else if(q.kind==='rain')this.sample('sizeup',{gain:.7});
+  else if(q.kind==='quiz')this.play('treasure');
+  else if(q.kind==='quizEnd'&&q.won)this.sample('levelup',{gain:.5});
+  else if(q.kind==='victory'){this.stopVoice();this.sample('victory',{gain:.9});this.sample('fireworks',{gain:.7,at:1.2});}
+  const key=lineFor(q,state);if(key)this.say(key,q.kind==='tip'?q.n:undefined);
  }
  sync(state){
   const s=state.settings;this.volume={music:(s.musicVolume??45)/100,sfx:(s.sfxVolume??80)/100,voice:s.voice!==false};this.applyVolume();
   this.mood=state.paused||state.phase!=='playing'||!state.players.length?null:state.boss?'boss':state.act.key==='boss'?'storm':state.act.key;
-  if(state.round!==this.round){if(this.round&&state.players.length)this.say('start',2);this.round=state.round;}
+  if(state.round!==this.round){if(this.round&&state.players.length)this.say(s.teamMode?'start':'startSolo');this.round=state.round;}
+  if(state.paused&&this.voice)this.stopVoice();
   const left=Math.ceil(state.remaining);if(state.phase==='playing'&&left<=9&&left>0&&left!==this.countdown&&state.players.length){this.countdown=left;this.play('countdown');}
  }
  schedule(){
   const a=this.context;if(!this.enabled||a?.state!=='running')return;
   const now=a.currentTime;
-  if(this.voiceQueue.length&&now>=this.voiceBusy){const next=this.voiceQueue.shift(),buffer=this.buffers.get(`voice-${next.name}`);if(buffer&&performance.now()-next.at<6000){this.sample(`voice-${next.name}`,{output:this.speech});this.voiceBusy=now+buffer.duration+.15;}}
+  this.speak(now);
   const mood=MOODS[this.mood];if(!mood||!this.volume.music){this.nextNote=now+.1;return;}
   if(this.nextNote<now)this.nextNote=now+.05;
   // Duck the score while the announcer speaks.
-  this.music.gain.setTargetAtTime(this.volume.music*(now<this.voiceBusy?.18:.5),now,.15);
+  this.music.gain.setTargetAtTime(this.volume.music*(now<this.mc.busyUntil?.18:.5),now,.15);
   while(this.nextNote<now+.18){
    const at=this.nextNote-now,step=this.step%64,beat=step%4,bar=Math.floor(step/16),root=mood.root+mood.bass[bar],length=60/mood.bpm/2,out=this.music;
    if(step%2===0)this.tone(freq(root-12+(step%8===6?7:0)),length*1.7,{type:'triangle',gain:.3,at,output:out,attack:.02});

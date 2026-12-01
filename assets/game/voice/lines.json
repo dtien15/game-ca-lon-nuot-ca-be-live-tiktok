@@ -1,0 +1,559 @@
+{
+ "voice": "Hải Đăng",
+ "lines": {
+  "start": [
+   {
+    "file": "/assets/game/voice/start-1.mp3",
+    "text": "Mở màn rồi! Gõ một hay hai, chọn phe chiến ngay!",
+    "seconds": 2.43
+   },
+   {
+    "file": "/assets/game/voice/start-2.mp3",
+    "text": "Trận mới tới rồi! Một hay hai, bạn theo phe nào?",
+    "seconds": 2.36
+   },
+   {
+    "file": "/assets/game/voice/start-3.mp3",
+    "text": "Anh em ơi, vào trận! Chọn phe, chiến luôn!",
+    "seconds": 2.03
+   }
+  ],
+  "startSolo": [
+   {
+    "file": "/assets/game/voice/startSolo-1.mp3",
+    "text": "Mở màn rồi! Ai làm vua biển đây?",
+    "seconds": 1.95
+   },
+   {
+    "file": "/assets/game/voice/startSolo-2.mp3",
+    "text": "Trận mới! Ăn lẹ, lớn lẹ nào anh em!",
+    "seconds": 2.1
+   }
+  ],
+  "storm": [
+   {
+    "file": "/assets/game/voice/storm-1.mp3",
+    "text": "Biển nổi bão rồi! Căng lên nha anh em!",
+    "seconds": 1.82
+   },
+   {
+    "file": "/assets/game/voice/storm-2.mp3",
+    "text": "Ôi, sóng gió ập tới! Giữ cá cho chắc!",
+    "seconds": 2.41
+   }
+  ],
+  "final": [
+   {
+    "file": "/assets/game/voice/final-1.mp3",
+    "text": "Quyết chiến! Điểm nhân đôi, bung hết sức đi!",
+    "seconds": 2.11
+   },
+   {
+    "file": "/assets/game/voice/final-2.mp3",
+    "text": "Hồi cuối rồi! Lật kèo là lúc này đây!",
+    "seconds": 1.96
+   }
+  ],
+  "boss": [
+   {
+    "file": "/assets/game/voice/boss-1.mp3",
+    "text": "Ôi không! Boss tới! Cả biển xông lên!",
+    "seconds": 2.09
+   },
+   {
+    "file": "/assets/game/voice/boss-2.mp3",
+    "text": "Báo động! Trùm xuất hiện! Đánh nó anh em ơi!",
+    "seconds": 1.88
+   },
+   {
+    "file": "/assets/game/voice/boss-3.mp3",
+    "text": "Nó tới rồi! Hợp sức hạ trùm nào!",
+    "seconds": 1.92
+   }
+  ],
+  "rage": [
+   {
+    "file": "/assets/game/voice/rage-1.mp3",
+    "text": "Boss điên rồi! Né, né lẹ đi!",
+    "seconds": 1.8
+   },
+   {
+    "file": "/assets/game/voice/rage-2.mp3",
+    "text": "Nguy hiểm! Trùm nổi khùng rồi!",
+    "seconds": 1.3
+   }
+  ],
+  "dark": [
+   {
+    "file": "/assets/game/voice/dark-1.mp3",
+    "text": "Tối thui rồi! Coi chừng nó cắn lén!",
+    "seconds": 1.82
+   },
+   {
+    "file": "/assets/game/voice/dark-2.mp3",
+    "text": "Mất điện giữa biển! Cẩn thận nha!",
+    "seconds": 1.49
+   }
+  ],
+  "bossDown": [
+   {
+    "file": "/assets/game/voice/bossDown-1.mp3",
+    "text": "Hạ rồi! Hạ được trùm rồi! Quá đỉnh!",
+    "seconds": 1.97
+   },
+   {
+    "file": "/assets/game/voice/bossDown-2.mp3",
+    "text": "Gục luôn! Cả phòng quá cháy!",
+    "seconds": 1.56
+   },
+   {
+    "file": "/assets/game/voice/bossDown-3.mp3",
+    "text": "Xong phim con boss! Anh em đỉnh thật!",
+    "seconds": 1.92
+   }
+  ],
+  "bossEscape": [
+   {
+    "file": "/assets/game/voice/bossEscape-1.mp3",
+    "text": "Trời ơi, boss chuồn mất! Tiếc ghê!",
+    "seconds": 1.93
+   },
+   {
+    "file": "/assets/game/voice/bossEscape-2.mp3",
+    "text": "Hụt rồi! Lần sau quyết hạ nó!",
+    "seconds": 1.73
+   }
+  ],
+  "gift3": [
+   {
+    "file": "/assets/game/voice/gift3-1.mp3",
+    "text": "Wow! Cá hóa khổng lồ!",
+    "seconds": 1.24
+   },
+   {
+    "file": "/assets/game/voice/gift3-2.mp3",
+    "text": "To quá! To quá trời!",
+    "seconds": 1.45
+   },
+   {
+    "file": "/assets/game/voice/gift3-3.mp3",
+    "text": "Bự chà bá luôn!",
+    "seconds": 0.76
+   }
+  ],
+  "gift4": [
+   {
+    "file": "/assets/game/voice/gift4-1.mp3",
+    "text": "Hộ vệ ra trận!",
+    "seconds": 0.86
+   },
+   {
+    "file": "/assets/game/voice/gift4-2.mp3",
+    "text": "Có vệ sĩ rồi, quẩy thôi!",
+    "seconds": 1.27
+   }
+  ],
+  "gift5": [
+   {
+    "file": "/assets/game/voice/gift5-1.mp3",
+    "text": "Megalodon! Quá khủng! Cảm ơn bạn!",
+    "seconds": 1.65
+   },
+   {
+    "file": "/assets/game/voice/gift5-2.mp3",
+    "text": "Trùm biển tới rồi! Cảm ơn bạn nhiều!",
+    "seconds": 1.76
+   }
+  ],
+  "dragon": [
+   {
+    "file": "/assets/game/voice/dragon-1.mp3",
+    "text": "Long Ngư giáng thế! Quá đã! Cảm ơn bạn!",
+    "seconds": 2.04
+   }
+  ],
+  "poseidon": [
+   {
+    "file": "/assets/game/voice/poseidon-1.mp3",
+    "text": "Ôi thần Poseidon! Quá chất chơi!",
+    "seconds": 1.88
+   }
+  ],
+  "seagod": [
+   {
+    "file": "/assets/game/voice/seagod-1.mp3",
+    "text": "Thần Biển thức tỉnh! Cả phòng nổ tung!",
+    "seconds": 1.99
+   }
+  ],
+  "leader": [
+   {
+    "file": "/assets/game/voice/leader-1.mp3",
+    "text": "Trời ơi! Trùm bảng bị hạ rồi!",
+    "seconds": 1.97
+   },
+   {
+    "file": "/assets/game/voice/leader-2.mp3",
+    "text": "Lật đổ rồi! Ngôi vương đổi chủ chăng?",
+    "seconds": 1.98
+   },
+   {
+    "file": "/assets/game/voice/leader-3.mp3",
+    "text": "Con đầu bảng vừa bay màu!",
+    "seconds": 1.41
+   }
+  ],
+  "combo": [
+   {
+    "file": "/assets/game/voice/combo-1.mp3",
+    "text": "Ăn liên hoàn! Ghê chưa, ghê chưa!",
+    "seconds": 1.56
+   },
+   {
+    "file": "/assets/game/voice/combo-2.mp3",
+    "text": "Không ai cản nổi! Săn quá gắt!",
+    "seconds": 1.75
+   },
+   {
+    "file": "/assets/game/voice/combo-3.mp3",
+    "text": "Đớp liên tục! Cháy quá!",
+    "seconds": 1.26
+   }
+  ],
+  "hunt": [
+   {
+    "file": "/assets/game/voice/hunt-1.mp3",
+    "text": "Săn Vua! Hạ con đầu bảng, nhận thưởng lớn!",
+    "seconds": 2.14
+   }
+  ],
+  "rain": [
+   {
+    "file": "/assets/game/voice/rain-1.mp3",
+    "text": "Mưa mồi! Đớp lẹ, đớp lẹ!",
+    "seconds": 1.62
+   },
+   {
+    "file": "/assets/game/voice/rain-2.mp3",
+    "text": "Mồi rơi đầy biển! Ăn đi anh em!",
+    "seconds": 1.81
+   },
+   {
+    "file": "/assets/game/voice/rain-3.mp3",
+    "text": "Tiệc buffet tới rồi!",
+    "seconds": 1.04
+   }
+  ],
+  "treasure": [
+   {
+    "file": "/assets/game/voice/treasure-1.mp3",
+    "text": "Mưa kho báu! Nhặt lẹ kẻo hết!",
+    "seconds": 1.69
+   },
+   {
+    "file": "/assets/game/voice/treasure-2.mp3",
+    "text": "Vàng rơi kìa! Giành ngay!",
+    "seconds": 1.44
+   }
+  ],
+  "mines": [
+   {
+    "file": "/assets/game/voice/mines-1.mp3",
+    "text": "Thủy lôi! Đụng là nổ đó!",
+    "seconds": 1.39
+   },
+   {
+    "file": "/assets/game/voice/mines-2.mp3",
+    "text": "Coi chừng mìn! Né lẹ!",
+    "seconds": 1.23
+   }
+  ],
+  "whirl": [
+   {
+    "file": "/assets/game/voice/whirl-1.mp3",
+    "text": "Xoáy nước! Bám chắc nha!",
+    "seconds": 1.5
+   }
+  ],
+  "jelly": [
+   {
+    "file": "/assets/game/voice/jelly-1.mp3",
+    "text": "Sứa độc kéo tới! Né ngay!",
+    "seconds": 1.62
+   }
+  ],
+  "ink": [
+   {
+    "file": "/assets/game/voice/ink-1.mp3",
+    "text": "Mực đen phủ kín! Coi chừng phục kích!",
+    "seconds": 1.78
+   }
+  ],
+  "ultShark": [
+   {
+    "file": "/assets/game/voice/ultShark-1.mp3",
+    "text": "Cá Mập tổng tấn công! Xông lên!",
+    "seconds": 1.55
+   }
+  ],
+  "ultOrca": [
+   {
+    "file": "/assets/game/voice/ultOrca-1.mp3",
+    "text": "Cá Voi tổng tấn công! Xông lên!",
+    "seconds": 1.79
+   }
+  ],
+  "tideShark": [
+   {
+    "file": "/assets/game/voice/tideShark-1.mp3",
+    "text": "Cá Mập vùng lên! Lật kèo thôi!",
+    "seconds": 1.6
+   }
+  ],
+  "tideOrca": [
+   {
+    "file": "/assets/game/voice/tideOrca-1.mp3",
+    "text": "Cá Voi vùng lên! Lật kèo thôi!",
+    "seconds": 1.59
+   }
+  ],
+  "winShark": [
+   {
+    "file": "/assets/game/voice/winShark-1.mp3",
+    "text": "Cá Mập thắng rồi! Quá xuất sắc!",
+    "seconds": 1.83
+   },
+   {
+    "file": "/assets/game/voice/winShark-2.mp3",
+    "text": "Chiến thắng cho phe Cá Mập! Đỉnh!",
+    "seconds": 1.59
+   }
+  ],
+  "winOrca": [
+   {
+    "file": "/assets/game/voice/winOrca-1.mp3",
+    "text": "Cá Voi thắng rồi! Quá xuất sắc!",
+    "seconds": 1.67
+   },
+   {
+    "file": "/assets/game/voice/winOrca-2.mp3",
+    "text": "Chiến thắng cho phe Cá Voi! Đỉnh!",
+    "seconds": 1.92
+   }
+  ],
+  "draw": [
+   {
+    "file": "/assets/game/voice/draw-1.mp3",
+    "text": "Hòa nhau! Ván sau quyết đấu tiếp!",
+    "seconds": 1.69
+   }
+  ],
+  "winSolo": [
+   {
+    "file": "/assets/game/voice/winSolo-1.mp3",
+    "text": "Xin chúc mừng vua đại dương!",
+    "seconds": 1.17
+   }
+  ],
+  "tipEmpty": [
+   {
+    "file": "/assets/game/voice/tipEmpty-1.mp3",
+    "text": "Biển đang đợi bạn! Thả tim, cá xuất hiện liền!",
+    "seconds": 2.12
+   },
+   {
+    "file": "/assets/game/voice/tipEmpty-2.mp3",
+    "text": "Ai mở màn đây? Thả tim là có cá ngay!",
+    "seconds": 1.97
+   }
+  ],
+  "tipJoin": [
+   {
+    "file": "/assets/game/voice/tipJoin-1.mp3",
+    "text": "Gõ chữ vào, thả cá xuống biển ngay!",
+    "seconds": 1.95
+   }
+  ],
+  "tipLike": [
+   {
+    "file": "/assets/game/voice/tipLike-1.mp3",
+    "text": "Tim đâu, tim đâu! Nuôi cá bự lên nào!",
+    "seconds": 1.85
+   },
+   {
+    "file": "/assets/game/voice/tipLike-2.mp3",
+    "text": "Chạm màn hình liên tục, cá lớn vù vù!",
+    "seconds": 1.8
+   },
+   {
+    "file": "/assets/game/voice/tipLike-3.mp3",
+    "text": "Đừng đứng nhìn! Thả tim cho cá ăn đi!",
+    "seconds": 1.89
+   }
+  ],
+  "tipTeam": [
+   {
+    "file": "/assets/game/voice/tipTeam-1.mp3",
+    "text": "Một hay hai? Chọn phe, chiến cùng nhau!",
+    "seconds": 1.95
+   }
+  ],
+  "tipSpeed": [
+   {
+    "file": "/assets/game/voice/tipSpeed-1.mp3",
+    "text": "Đủ hai mươi tim, cá phóng như bay!",
+    "seconds": 1.79
+   }
+  ],
+  "tipWave": [
+   {
+    "file": "/assets/game/voice/tipWave-1.mp3",
+    "text": "Gom một trăm năm mươi tim, tung Sóng Thần!",
+    "seconds": 1.82
+   }
+  ],
+  "tipRoom": [
+   {
+    "file": "/assets/game/voice/tipRoom-1.mp3",
+    "text": "Cả phòng thả tim, gọi mưa mồi nào!",
+    "seconds": 1.7
+   }
+  ],
+  "tipShield": [
+   {
+    "file": "/assets/game/voice/tipShield-1.mp3",
+    "text": "Sợ bị cắn? Gõ “khien” lẹ!",
+    "seconds": 1.48
+   }
+  ],
+  "tipDash": [
+   {
+    "file": "/assets/game/voice/tipDash-1.mp3",
+    "text": "Gõ “luot”! Né cái vèo!",
+    "seconds": 1.22
+   }
+  ],
+  "tipShare": [
+   {
+    "file": "/assets/game/voice/tipShare-1.mp3",
+    "text": "Chia sẻ một cái, cá có khiên ngay!",
+    "seconds": 1.62
+   }
+  ],
+  "tipBite": [
+   {
+    "file": "/assets/game/voice/tipBite-1.mp3",
+    "text": "Bị nhắm rồi? Thả tim né liền!",
+    "seconds": 1.55
+   }
+  ],
+  "tipBoss": [
+   {
+    "file": "/assets/game/voice/tipBoss-1.mp3",
+    "text": "Gõ “danh”! Cùng xử con trùm này!",
+    "seconds": 1.59
+   }
+  ],
+  "tipLook": [
+   {
+    "file": "/assets/game/voice/tipLook-1.mp3",
+    "text": "Có nón mới nè! Gõ “doi”, diện ngay!",
+    "seconds": 1.59
+   }
+  ],
+  "quiz_ca": [
+   {
+    "file": "/assets/game/voice/quiz_ca-1.mp3",
+    "text": "Nhanh tay! Gõ chữ Cá!",
+    "seconds": 1.27
+   }
+  ],
+  "quiz_tom": [
+   {
+    "file": "/assets/game/voice/quiz_tom-1.mp3",
+    "text": "Đố nè! Gõ ngay chữ Tôm!",
+    "seconds": 1.51
+   }
+  ],
+  "quiz_cua": [
+   {
+    "file": "/assets/game/voice/quiz_cua-1.mp3",
+    "text": "Ai nhanh nhất? Gõ chữ Cua!",
+    "seconds": 1.48
+   }
+  ],
+  "quiz_rua": [
+   {
+    "file": "/assets/game/voice/quiz_rua-1.mp3",
+    "text": "Nhanh tay! Gõ chữ Rùa!",
+    "seconds": 1.33
+   }
+  ],
+  "quiz_muc": [
+   {
+    "file": "/assets/game/voice/quiz_muc-1.mp3",
+    "text": "Đố nè! Gõ ngay chữ Mực!",
+    "seconds": 1.34
+   }
+  ],
+  "quiz_song": [
+   {
+    "file": "/assets/game/voice/quiz_song-1.mp3",
+    "text": "Ai nhanh nhất? Gõ chữ Sóng!",
+    "seconds": 1.73
+   }
+  ],
+  "quiz_caheo": [
+   {
+    "file": "/assets/game/voice/quiz_caheo-1.mp3",
+    "text": "Nhanh tay! Gõ chữ Cá heo!",
+    "seconds": 1.43
+   }
+  ],
+  "quiz_sanho": [
+   {
+    "file": "/assets/game/voice/quiz_sanho-1.mp3",
+    "text": "Đố nè! Gõ ngay chữ San hô!",
+    "seconds": 1.57
+   }
+  ],
+  "quiz_khobau": [
+   {
+    "file": "/assets/game/voice/quiz_khobau-1.mp3",
+    "text": "Ai nhanh nhất? Gõ chữ Kho báu!",
+    "seconds": 1.73
+   }
+  ],
+  "quiz_ngoctrai": [
+   {
+    "file": "/assets/game/voice/quiz_ngoctrai-1.mp3",
+    "text": "Nhanh tay! Gõ chữ Ngọc trai!",
+    "seconds": 1.71
+   }
+  ],
+  "quizWin": [
+   {
+    "file": "/assets/game/voice/quizWin-1.mp3",
+    "text": "Quá nhanh, quá nguy hiểm! Chúc mừng!",
+    "seconds": 1.57
+   },
+   {
+    "file": "/assets/game/voice/quizWin-2.mp3",
+    "text": "Tay nhanh như chớp! Đỉnh quá!",
+    "seconds": 1.63
+   },
+   {
+    "file": "/assets/game/voice/quizWin-3.mp3",
+    "text": "Có người thắng rồi! Xịn quá!",
+    "seconds": 1.49
+   }
+  ],
+  "quizNone": [
+   {
+    "file": "/assets/game/voice/quizNone-1.mp3",
+    "text": "Hết giờ rồi! Lượt sau nhanh hơn nha!",
+    "seconds": 1.7
+   }
+  ]
+ }
+}

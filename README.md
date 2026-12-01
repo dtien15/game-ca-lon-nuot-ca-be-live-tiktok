@@ -26,6 +26,7 @@ Muốn chơi thử không cần live: bấm **▶ Cho game tự chơi**.
 | Gõ `danh` / `luot` | Đánh boss / lướt né |
 | Gõ `khien` | Bật khiên |
 | Gõ `doi` / `vet` | Đổi nón / vệt bơi đã mở |
+| Gõ chữ hiện trên màn | **Gõ chữ nhanh**: 5 bạn nhanh nhất được thưởng, gõ đúng sau đó vẫn có EXP |
 | Chia sẻ / Follow | Điểm ×2 / lớn nhanh |
 
 | Quà mặc định | Tác dụng |
@@ -38,13 +39,14 @@ Muốn chơi thử không cần live: bấm **▶ Cho game tự chơi**.
 
 ## Trong game
 
-- Mỗi ván 4 phút: kiếm ăn → sóng gió → boss → quyết chiến.
+- Mỗi ván mặc định 10 phút: kiếm ăn → sóng gió → boss (ván dài có 2 boss) → quyết chiến. Đổi thời gian ở **Cài đặt game**.
 - 5 boss, 15 bậc cá, sự kiện Săn Vua và Thủy triều đỏ, trang trí Noel theo mùa.
 - Nón và vệt bơi mở theo thành tích, chỉ để làm đẹp.
+- MC giọng nam đọc diễn biến trận đấu; phòng vắng thì nhắc người xem cách chơi (tắt được trong Cài đặt game). Giọng tạo bằng [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS); sửa lời ở `scripts/voice-lines.json` rồi chạy `python scripts/make_voice.py`.
 
 ## Lưu ý
 
-- Kết nối LIVE dùng [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector), thư viện không chính thức. Nếu dịch vụ ký yêu cầu API key, đặt biến môi trường `TIKTOK_SIGN_API_KEY`.
+- Kết nối LIVE dùng [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector), thư viện không chính thức. Nếu dịch vụ ký yêu cầu API key, đặt biến môi trường `TIKTOK_SIGN_API_KEY`. Nút **Lấy quà từ phòng LIVE** có thể cần gói trả phí của dịch vụ ký; không có nó game vẫn chơi bình thường.
 - Dữ liệu người chơi lưu trong thư mục `data/` trên máy bạn.
 - Kiểm tra code: `npm test`
 

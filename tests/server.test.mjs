@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
 import {tmpdir} from 'node:os';
+import {mkdtempSync} from 'node:fs';
 import path from 'node:path';
 test('HTTP server serves assets, shares authoritative state and rejects foreign writes',async t=>{
- const port=33219;const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),DATA_DIR:path.join(tmpdir(),`ocean-arena-test-${process.pid}`)},stdio:'pipe'});t.after(()=>child.kill());let output='';child.stdout.on('data',d=>output+=d);child.stderr.on('data',d=>output+=d);
+ const port=33219;const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),DATA_DIR:mkdtempSync(path.join(tmpdir(),'ocean-arena-test-'))},stdio:'pipe'});t.after(()=>child.kill());let output='';child.stdout.on('data',d=>output+=d);child.stderr.on('data',d=>output+=d);
  const base=`http://127.0.0.1:${port}`;let started=false;for(let i=0;i<50;i++){try{const r=await fetch(base+'/api/state');if(r.ok){started=true;break;}}catch{}await delay(100);}assert.ok(started,output);
  assert.equal((await fetch(base)).status,200);assert.equal((await fetch(base+'/overlay')).status,200);
  const cat=await fetch(base+'/assets/game/catalog.json').then(r=>r.json());assert.equal(cat.characters.length,18);assert.equal(cat.backgrounds.length,6);
@@ -16,9 +17,9 @@ test('HTTP server serves assets, shares authoritative state and rejects foreign 
  assert.equal((await post('/api/action',{action:'boss',key:'mermaid'})).status,200);
  const bossState=await fetch(base+'/api/state').then(r=>r.json());assert.equal(bossState.boss.key,'mermaid');assert.equal(bossState.bossTypes.length,5);
  const extra=await fetch(base+'/assets/game/extra.json').then(r=>r.json());
- const files=[...Object.values(extra.audio),...Object.values(extra.anims).flatMap(a=>Object.values(a).map(v=>v.file)),...['fx','items','ui','boss'].flatMap(k=>Object.values(extra[k]).map(v=>v.file)),...Object.values(extra.props).flat().map(v=>v.file),'/assets/game/voice/boss.mp3'];
+ const files=[...Object.values(extra.audio),...Object.values(extra.anims).flatMap(a=>Object.values(a).map(v=>v.file)),...['fx','items','ui','boss'].flatMap(k=>Object.values(extra[k]).map(v=>v.file)),...Object.values(extra.props).flat().map(v=>v.file),...Object.values((await fetch(base+'/assets/game/voice/lines.json').then(r=>r.json())).lines).flat().map(l=>l.file)];
  for(const file of files)assert.equal((await fetch(base+file,{method:'HEAD'})).status,200,file);
- for(const script of ['renderer','assets','fx','hud','audio','clarity','draw-boss','draw-extras','layout','labels','ui','gift-picker','rules-ui','play-controls','overlay','app'])assert.equal((await fetch(`${base}/${script}.js`)).status,200,script);
+ for(const script of ['renderer','assets','fx','hud','audio','clarity','draw-boss','draw-extras','mc','layout','labels','ui','gift-picker','rules-ui','play-controls','overlay','app'])assert.equal((await fetch(`${base}/${script}.js`)).status,200,script);
  assert.equal((await post('/api/action',{action:'hazard',key:'mines'})).status,200);
  assert.ok((await fetch(base+'/api/profiles').then(r=>r.json())).kings);
  const library=await fetch(base+'/api/gifts').then(r=>r.json());assert.ok(library.gifts.length>400);assert.equal((await fetch(base+'/logo.webp')).status,200);

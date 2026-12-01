@@ -4,7 +4,7 @@ import {createReadStream} from 'node:fs';
 import {spawn} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {Game,SETTINGS_VERSION} from './lib/game.mjs';
+import {Game,migrateSettings} from './lib/game.mjs';
 import {Profiles} from './lib/profiles.mjs';
 import {openGame} from './lib/open-game.mjs';
 import {GiftCatalog} from './lib/gifts.mjs';
@@ -15,7 +15,7 @@ const ROOT=path.dirname(fileURLToPath(import.meta.url));const DATA=process.env.D
 let saved={};try{saved=JSON.parse(await readFile(path.join(DATA,'settings.json'),'utf8'));}catch{}
 const game=new Game();
 // Settings saved by the previous ruleset keep only the host's room preferences.
-if(saved.version!==SETTINGS_VERSION)saved=Object.fromEntries(Object.entries(saved).filter(([k])=>['autoJoin','maxPlayers'].includes(k)));
+saved=migrateSettings(saved);
 game.updateSettings(saved);
 let records={};try{records=JSON.parse(await readFile(path.join(DATA,'profiles.json'),'utf8'));}catch{}
 game.profiles=new Profiles(records);game.remaining=game.settings.roundSeconds;
@@ -73,6 +73,7 @@ const server=http.createServer(async(req,res)=>{
      case 'end':game.endRound();await save();break;
      case 'clear':game.newRound(true);game.demo=false;live.resetStats();break;
      case 'rain':game.feedRain();break;
+     case 'quiz':if(!game.startQuiz())throw new Error('Cần người chơi, vòng đang chạy và chưa có lượt gõ chữ nào đang mở');break;
      case 'hazard':if(game.phase!=='playing'||game.paused||!game.players.size)throw new Error('Cần người chơi và vòng đang chạy');game.startHazard(String(data.key));break;
      case 'boss':if(game.phase!=='playing'||game.paused||!game.players.size)throw new Error('Cần người chơi và vòng đang chạy để gọi boss');game.spawnBoss(data.key);break;
      case 'remove':game.players.delete(String(data.id));break;

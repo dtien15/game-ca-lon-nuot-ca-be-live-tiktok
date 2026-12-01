@@ -1,21 +1,472 @@
 {
-  "start": "Ván mới bắt đầu. Bình luận một hoặc hai để chọn phe!",
-  "boss": "Cảnh báo! Boss xuất hiện!",
-  "rage": "Cẩn thận! Boss nổi giận rồi!",
-  "bossDown": "Boss đã bị hạ! Quá đỉnh!",
-  "bossEscape": "Boss tẩu thoát mất rồi!",
-  "gift3": "Hóa khổng lồ!",
-  "gift4": "Đội hộ vệ xuất kích!",
-  "gift5": "Siêu cá mập giáng thế! Cảm ơn đại gia!",
-  "leader": "Thủ lĩnh đã bị hạ!",
-  "combo": "Săn liên hoàn!",
-  "storm": "Sóng gió nổi lên!",
-  "final": "Quyết chiến! Điểm nhân đôi!",
-  "rain": "Mưa thức ăn!",
-  "ultShark": "Phe cá mập tổng tấn công!",
-  "ultOrca": "Phe cá voi tổng tấn công!",
-  "winShark": "Phe cá mập chiến thắng!",
-  "winOrca": "Phe cá voi chiến thắng!",
-  "draw": "Hai phe hòa nhau!",
-  "winSolo": "Chúc mừng vua đại dương!"
+ "voice": "Hải Đăng",
+ "lines": {
+  "start": [
+   {
+    "say": "Mở màn rồi! Gõ một hay hai, chọn phe chiến ngay!",
+    "show": "Mở màn rồi! Gõ một hay hai, chọn phe chiến ngay!"
+   },
+   {
+    "say": "Trận mới tới rồi! Một hay hai, bạn theo phe nào?",
+    "show": "Trận mới tới rồi! Một hay hai, bạn theo phe nào?"
+   },
+   {
+    "say": "Anh em ơi, vào trận! Chọn phe, chiến luôn!",
+    "show": "Anh em ơi, vào trận! Chọn phe, chiến luôn!"
+   }
+  ],
+  "startSolo": [
+   {
+    "say": "Mở màn rồi! Ai làm vua biển đây?",
+    "show": "Mở màn rồi! Ai làm vua biển đây?"
+   },
+   {
+    "say": "Trận mới! Ăn lẹ, lớn lẹ nào anh em!",
+    "show": "Trận mới! Ăn lẹ, lớn lẹ nào anh em!"
+   }
+  ],
+  "storm": [
+   {
+    "say": "Biển nổi bão rồi! Căng lên nha anh em!",
+    "show": "Biển nổi bão rồi! Căng lên nha anh em!"
+   },
+   {
+    "say": "Ôi, sóng gió ập tới! Giữ cá cho chắc!",
+    "show": "Ôi, sóng gió ập tới! Giữ cá cho chắc!"
+   }
+  ],
+  "final": [
+   {
+    "say": "Quyết chiến! Điểm nhân đôi, bung hết sức đi!",
+    "show": "Quyết chiến! Điểm nhân đôi, bung hết sức đi!"
+   },
+   {
+    "say": "Hồi cuối rồi! Lật kèo là lúc này đây!",
+    "show": "Hồi cuối rồi! Lật kèo là lúc này đây!"
+   }
+  ],
+  "boss": [
+   {
+    "say": "Ôi không! Boss tới! Cả biển xông lên!",
+    "show": "Ôi không! Boss tới! Cả biển xông lên!"
+   },
+   {
+    "say": "Báo động! Trùm xuất hiện! Đánh nó anh em ơi!",
+    "show": "Báo động! Trùm xuất hiện! Đánh nó anh em ơi!"
+   },
+   {
+    "say": "Nó tới rồi! Hợp sức hạ trùm nào!",
+    "show": "Nó tới rồi! Hợp sức hạ trùm nào!"
+   }
+  ],
+  "rage": [
+   {
+    "say": "Boss điên rồi! Né, né lẹ đi!",
+    "show": "Boss điên rồi! Né, né lẹ đi!"
+   },
+   {
+    "say": "Nguy hiểm! Trùm nổi khùng rồi!",
+    "show": "Nguy hiểm! Trùm nổi khùng rồi!"
+   }
+  ],
+  "dark": [
+   {
+    "say": "Tối thui rồi! Coi chừng nó cắn lén!",
+    "show": "Tối thui rồi! Coi chừng nó cắn lén!"
+   },
+   {
+    "say": "Mất điện giữa biển! Cẩn thận nha!",
+    "show": "Mất điện giữa biển! Cẩn thận nha!"
+   }
+  ],
+  "bossDown": [
+   {
+    "say": "Hạ rồi! Hạ được trùm rồi! Quá đỉnh!",
+    "show": "Hạ rồi! Hạ được trùm rồi! Quá đỉnh!"
+   },
+   {
+    "say": "Gục luôn! Cả phòng quá cháy!",
+    "show": "Gục luôn! Cả phòng quá cháy!"
+   },
+   {
+    "say": "Xong phim con boss! Anh em đỉnh thật!",
+    "show": "Xong phim con boss! Anh em đỉnh thật!"
+   }
+  ],
+  "bossEscape": [
+   {
+    "say": "Trời ơi, boss chuồn mất! Tiếc ghê!",
+    "show": "Trời ơi, boss chuồn mất! Tiếc ghê!"
+   },
+   {
+    "say": "Hụt rồi! Lần sau quyết hạ nó!",
+    "show": "Hụt rồi! Lần sau quyết hạ nó!"
+   }
+  ],
+  "gift3": [
+   {
+    "say": "Wow! Cá hóa khổng lồ!",
+    "show": "Wow! Cá hóa khổng lồ!"
+   },
+   {
+    "say": "To quá! To quá trời!",
+    "show": "To quá! To quá trời!"
+   },
+   {
+    "say": "Bự chà bá luôn!",
+    "show": "Bự chà bá luôn!"
+   }
+  ],
+  "gift4": [
+   {
+    "say": "Hộ vệ ra trận!",
+    "show": "Hộ vệ ra trận!"
+   },
+   {
+    "say": "Có vệ sĩ rồi, quẩy thôi!",
+    "show": "Có vệ sĩ rồi, quẩy thôi!"
+   }
+  ],
+  "gift5": [
+   {
+    "say": "Mê ga lô đôn! Quá khủng! Cảm ơn bạn!",
+    "show": "Megalodon! Quá khủng! Cảm ơn bạn!"
+   },
+   {
+    "say": "Trùm biển tới rồi! Cảm ơn bạn nhiều!",
+    "show": "Trùm biển tới rồi! Cảm ơn bạn nhiều!"
+   }
+  ],
+  "dragon": [
+   {
+    "say": "Long Ngư giáng thế! Quá đã! Cảm ơn bạn!",
+    "show": "Long Ngư giáng thế! Quá đã! Cảm ơn bạn!"
+   }
+  ],
+  "poseidon": [
+   {
+    "say": "Ôi thần Pô sê đông! Quá chất chơi!",
+    "show": "Ôi thần Poseidon! Quá chất chơi!"
+   }
+  ],
+  "seagod": [
+   {
+    "say": "Thần Biển thức tỉnh! Cả phòng nổ tung!",
+    "show": "Thần Biển thức tỉnh! Cả phòng nổ tung!"
+   }
+  ],
+  "leader": [
+   {
+    "say": "Trời ơi! Trùm bảng bị hạ rồi!",
+    "show": "Trời ơi! Trùm bảng bị hạ rồi!"
+   },
+   {
+    "say": "Lật đổ rồi! Ngôi vương đổi chủ chăng?",
+    "show": "Lật đổ rồi! Ngôi vương đổi chủ chăng?"
+   },
+   {
+    "say": "Con đầu bảng vừa bay màu!",
+    "show": "Con đầu bảng vừa bay màu!"
+   }
+  ],
+  "combo": [
+   {
+    "say": "Ăn liên hoàn! Ghê chưa, ghê chưa!",
+    "show": "Ăn liên hoàn! Ghê chưa, ghê chưa!"
+   },
+   {
+    "say": "Không ai cản nổi! Săn quá gắt!",
+    "show": "Không ai cản nổi! Săn quá gắt!"
+   },
+   {
+    "say": "Đớp liên tục! Cháy quá!",
+    "show": "Đớp liên tục! Cháy quá!"
+   }
+  ],
+  "hunt": [
+   {
+    "say": "Săn Vua! Hạ con đầu bảng, nhận thưởng lớn!",
+    "show": "Săn Vua! Hạ con đầu bảng, nhận thưởng lớn!"
+   }
+  ],
+  "rain": [
+   {
+    "say": "Mưa mồi! Đớp lẹ, đớp lẹ!",
+    "show": "Mưa mồi! Đớp lẹ, đớp lẹ!"
+   },
+   {
+    "say": "Mồi rơi đầy biển! Ăn đi anh em!",
+    "show": "Mồi rơi đầy biển! Ăn đi anh em!"
+   },
+   {
+    "say": "Tiệc buffet tới rồi!",
+    "show": "Tiệc buffet tới rồi!"
+   }
+  ],
+  "treasure": [
+   {
+    "say": "Mưa kho báu! Nhặt lẹ kẻo hết!",
+    "show": "Mưa kho báu! Nhặt lẹ kẻo hết!"
+   },
+   {
+    "say": "Vàng rơi kìa! Giành ngay!",
+    "show": "Vàng rơi kìa! Giành ngay!"
+   }
+  ],
+  "mines": [
+   {
+    "say": "Thủy lôi! Đụng là nổ đó!",
+    "show": "Thủy lôi! Đụng là nổ đó!"
+   },
+   {
+    "say": "Coi chừng mìn! Né lẹ!",
+    "show": "Coi chừng mìn! Né lẹ!"
+   }
+  ],
+  "whirl": [
+   {
+    "say": "Xoáy nước! Bám chắc nha!",
+    "show": "Xoáy nước! Bám chắc nha!"
+   }
+  ],
+  "jelly": [
+   {
+    "say": "Sứa độc kéo tới! Né ngay!",
+    "show": "Sứa độc kéo tới! Né ngay!"
+   }
+  ],
+  "ink": [
+   {
+    "say": "Mực đen phủ kín! Coi chừng phục kích!",
+    "show": "Mực đen phủ kín! Coi chừng phục kích!"
+   }
+  ],
+  "ultShark": [
+   {
+    "say": "Cá Mập tổng tấn công! Xông lên!",
+    "show": "Cá Mập tổng tấn công! Xông lên!"
+   }
+  ],
+  "ultOrca": [
+   {
+    "say": "Cá Voi tổng tấn công! Xông lên!",
+    "show": "Cá Voi tổng tấn công! Xông lên!"
+   }
+  ],
+  "tideShark": [
+   {
+    "say": "Cá Mập vùng lên! Lật kèo thôi!",
+    "show": "Cá Mập vùng lên! Lật kèo thôi!"
+   }
+  ],
+  "tideOrca": [
+   {
+    "say": "Cá Voi vùng lên! Lật kèo thôi!",
+    "show": "Cá Voi vùng lên! Lật kèo thôi!"
+   }
+  ],
+  "winShark": [
+   {
+    "say": "Cá Mập thắng rồi! Quá xuất sắc!",
+    "show": "Cá Mập thắng rồi! Quá xuất sắc!"
+   },
+   {
+    "say": "Chiến thắng cho phe Cá Mập! Đỉnh!",
+    "show": "Chiến thắng cho phe Cá Mập! Đỉnh!"
+   }
+  ],
+  "winOrca": [
+   {
+    "say": "Cá Voi thắng rồi! Quá xuất sắc!",
+    "show": "Cá Voi thắng rồi! Quá xuất sắc!"
+   },
+   {
+    "say": "Chiến thắng cho phe Cá Voi! Đỉnh!",
+    "show": "Chiến thắng cho phe Cá Voi! Đỉnh!"
+   }
+  ],
+  "draw": [
+   {
+    "say": "Hòa nhau! Ván sau quyết đấu tiếp!",
+    "show": "Hòa nhau! Ván sau quyết đấu tiếp!"
+   }
+  ],
+  "winSolo": [
+   {
+    "say": "Xin chúc mừng vua đại dương!",
+    "show": "Xin chúc mừng vua đại dương!"
+   }
+  ],
+  "tipEmpty": [
+   {
+    "say": "Biển đang đợi bạn! Thả tim, cá xuất hiện liền!",
+    "show": "Biển đang đợi bạn! Thả tim, cá xuất hiện liền!"
+   },
+   {
+    "say": "Ai mở màn đây? Thả tim là có cá ngay!",
+    "show": "Ai mở màn đây? Thả tim là có cá ngay!"
+   }
+  ],
+  "tipJoin": [
+   {
+    "say": "Gõ chữ vào, thả cá xuống biển ngay!",
+    "show": "Gõ chữ vào, thả cá xuống biển ngay!"
+   }
+  ],
+  "tipLike": [
+   {
+    "say": "Tim đâu, tim đâu! Nuôi cá bự lên nào!",
+    "show": "Tim đâu, tim đâu! Nuôi cá bự lên nào!"
+   },
+   {
+    "say": "Chạm màn hình liên tục, cá lớn vù vù!",
+    "show": "Chạm màn hình liên tục, cá lớn vù vù!"
+   },
+   {
+    "say": "Đừng đứng nhìn! Thả tim cho cá ăn đi!",
+    "show": "Đừng đứng nhìn! Thả tim cho cá ăn đi!"
+   }
+  ],
+  "tipTeam": [
+   {
+    "say": "Một hay hai? Chọn phe, chiến cùng nhau!",
+    "show": "Một hay hai? Chọn phe, chiến cùng nhau!"
+   }
+  ],
+  "tipSpeed": [
+   {
+    "say": "Đủ hai mươi tim, cá phóng như bay!",
+    "show": "Đủ hai mươi tim, cá phóng như bay!"
+   }
+  ],
+  "tipWave": [
+   {
+    "say": "Gom một trăm năm mươi tim, tung Sóng Thần!",
+    "show": "Gom một trăm năm mươi tim, tung Sóng Thần!"
+   }
+  ],
+  "tipRoom": [
+   {
+    "say": "Cả phòng thả tim, gọi mưa mồi nào!",
+    "show": "Cả phòng thả tim, gọi mưa mồi nào!"
+   }
+  ],
+  "tipShield": [
+   {
+    "say": "Sợ bị cắn? Gõ khiên lẹ!",
+    "show": "Sợ bị cắn? Gõ “khien” lẹ!"
+   }
+  ],
+  "tipDash": [
+   {
+    "say": "Gõ lướt! Né cái vèo!",
+    "show": "Gõ “luot”! Né cái vèo!"
+   }
+  ],
+  "tipShare": [
+   {
+    "say": "Chia sẻ một cái, cá có khiên ngay!",
+    "show": "Chia sẻ một cái, cá có khiên ngay!"
+   }
+  ],
+  "tipBite": [
+   {
+    "say": "Bị nhắm rồi? Thả tim né liền!",
+    "show": "Bị nhắm rồi? Thả tim né liền!"
+   }
+  ],
+  "tipBoss": [
+   {
+    "say": "Gõ đánh! Cùng xử con trùm này!",
+    "show": "Gõ “danh”! Cùng xử con trùm này!"
+   }
+  ],
+  "tipLook": [
+   {
+    "say": "Có nón mới nè! Gõ đổi, diện ngay!",
+    "show": "Có nón mới nè! Gõ “doi”, diện ngay!"
+   }
+  ],
+  "quiz_ca": [
+   {
+    "say": "Nhanh tay! Gõ chữ Cá!",
+    "show": "Nhanh tay! Gõ chữ Cá!"
+   }
+  ],
+  "quiz_tom": [
+   {
+    "say": "Đố nè! Gõ ngay chữ Tôm!",
+    "show": "Đố nè! Gõ ngay chữ Tôm!"
+   }
+  ],
+  "quiz_cua": [
+   {
+    "say": "Ai nhanh nhất? Gõ chữ Cua!",
+    "show": "Ai nhanh nhất? Gõ chữ Cua!"
+   }
+  ],
+  "quiz_rua": [
+   {
+    "say": "Nhanh tay! Gõ chữ Rùa!",
+    "show": "Nhanh tay! Gõ chữ Rùa!"
+   }
+  ],
+  "quiz_muc": [
+   {
+    "say": "Đố nè! Gõ ngay chữ Mực!",
+    "show": "Đố nè! Gõ ngay chữ Mực!"
+   }
+  ],
+  "quiz_song": [
+   {
+    "say": "Ai nhanh nhất? Gõ chữ Sóng!",
+    "show": "Ai nhanh nhất? Gõ chữ Sóng!"
+   }
+  ],
+  "quiz_caheo": [
+   {
+    "say": "Nhanh tay! Gõ chữ Cá heo!",
+    "show": "Nhanh tay! Gõ chữ Cá heo!"
+   }
+  ],
+  "quiz_sanho": [
+   {
+    "say": "Đố nè! Gõ ngay chữ San hô!",
+    "show": "Đố nè! Gõ ngay chữ San hô!"
+   }
+  ],
+  "quiz_khobau": [
+   {
+    "say": "Ai nhanh nhất? Gõ chữ Kho báu!",
+    "show": "Ai nhanh nhất? Gõ chữ Kho báu!"
+   }
+  ],
+  "quiz_ngoctrai": [
+   {
+    "say": "Nhanh tay! Gõ chữ Ngọc trai!",
+    "show": "Nhanh tay! Gõ chữ Ngọc trai!"
+   }
+  ],
+  "quizWin": [
+   {
+    "say": "Quá nhanh, quá nguy hiểm! Chúc mừng!",
+    "show": "Quá nhanh, quá nguy hiểm! Chúc mừng!"
+   },
+   {
+    "say": "Tay nhanh như chớp! Đỉnh quá!",
+    "show": "Tay nhanh như chớp! Đỉnh quá!"
+   },
+   {
+    "say": "Có người thắng rồi! Xịn quá!",
+    "show": "Có người thắng rồi! Xịn quá!"
+   }
+  ],
+  "quizNone": [
+   {
+    "say": "Hết giờ rồi! Lượt sau nhanh hơn nha!",
+    "show": "Hết giờ rồi! Lượt sau nhanh hơn nha!"
+   }
+  ]
+ },
+ "tempo": 1.08
 }

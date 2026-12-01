@@ -78,6 +78,8 @@ export function drawGuide(r,s,t){
 // The biggest gifts never wait behind smaller notices.
 const SPECTACLE=new Set(['dragon','poseidon','seagod']);
 const rank=q=>SPECTACLE.has(q.action)?7:PRIORITY[q.kind]??0;
+// A tip is a small speech bubble that gives way to any real news.
+const isTip=q=>q?.kind==='tip';
 export class Banners {
  constructor(){this.queue=[];this.current=null;this.seen=0;this.primed=false;}
  consume(s,r){
@@ -86,6 +88,7 @@ export class Banners {
   for(const q of fresh){
    // A packed room triggers these constantly; they would cover the sea.
    if(crowdLevel(s.players.length)===2&&(q.kind==='combo'||q.kind==='evolve'||q.kind==='vip'))continue;
+   if(q.kind==='quiz'||q.kind==='quizEnd'){r.audio.cue(q,s);continue;}
    if(q.kind==='victory'){this.queue=[];this.current=null;r.audio.cue(q,s);continue;}
    if(q.kind==='bossDown'){r.fx.shake(.8);r.fx.flashScreen('#fff2c0',.5,.55);r.fx.punch(q.x,q.y,1.2,2);r.fx.burst(q.x,q.y,40,{group:'items',name:'coin',speed:520,size:40,g:420,life:2});r.fx.burst(q.x,q.y,16,{group:'items',name:'diamond',speed:420,size:36,g:350,life:2});for(let i=0;i<6;i++)r.fx.sprite('fx','explosion',q.x+(Math.random()-.5)*360,q.y+(Math.random()-.5)*300,240,{animate:true,life:.6,delay:i*.18});}
    this.queue.push({...q,queued:performance.now()});
@@ -98,10 +101,11 @@ export class Banners {
   this.queue=this.queue.filter(q=>now-q.queued<9000);
   // Boss arrivals and huge gifts cut in front of smaller notices.
   const next=this.queue[0];
-  if(next&&(!this.current||(SPECTACLE.has(next.action)&&!SPECTACLE.has(this.current.action))||((PRIORITY[next.kind]??0)>=5&&(PRIORITY[this.current.kind]??0)<3))){this.current={...this.queue.shift(),shown:now};r.audio.cue(this.current,s);}
+  if(next&&(!this.current||(isTip(this.current)&&!isTip(next))||(SPECTACLE.has(next.action)&&!SPECTACLE.has(this.current.action))||((PRIORITY[next.kind]??0)>=5&&(PRIORITY[this.current.kind]??0)<3))){this.current={...this.queue.shift(),shown:now};r.audio.cue(this.current,s);}
   const q=this.current;if(!q||s.phase==='results')return;
   const age=(now-q.shown)/1000,left=q.duration-age,enter=1-(1-clamp(age*3.5,0,1))**3,fade=clamp(left*3,0,1),c=r.ctx;
   c.save();c.globalAlpha=fade;
+  if(isTip(q)){this.tip(r,q,enter);c.restore();return;}
   if(q.kind==='gift'&&q.tier>=5)this.mega(r,q,age,enter,t);
   else if(q.kind==='gift')this.gift(r,q,enter,t);
   else if(q.kind==='bossIntro')this.warning(r,q,age,enter,t);
@@ -116,6 +120,12 @@ export class Banners {
    r.stroked(q.hint??(q.kind==='evolve'?`${q.name} đã tiến hóa!`:q.name??''),540,y+33,27,'#fff');
   }
   c.restore();
+ }
+ // The same words the MC is saying, for viewers watching without sound.
+ tip(r,q,enter){
+  const takes=r.audio.lines?.[q.key];if(!takes)return;const words=takes[(q.n??0)%takes.length].text,c=r.ctx,y=r.layout.arena.top+78+(1-enter)*-40;
+  let size=36;c.font=`900 ${size}px ${FONT}`;while(size>24&&c.measureText(`🎤 ${words}`).width>960)c.font=`900 ${--size}px ${FONT}`;
+  r.pill(`🎤 ${words}`,540,y,size,'#20180a','#fff0a8f5','#ffb703');
  }
  gift(r,q,enter,t){
   const c=r.ctx,y=r.layout.arena.top+190,color=q.tier===4?'#ff9a4d':'#b98cff';

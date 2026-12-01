@@ -53,7 +53,7 @@
    <div class="card-head"><h2>Đạo diễn trận đấu</h2></div>
    <div class="row"><select id="bossSelect" aria-label="Chọn boss"><option value="">Boss: tự luân phiên</option><option value="oyster">Sò Ngọc Trai Đen</option><option value="jellyfish">Sứa Điện Khổng Lồ</option><option value="predator">Cá Quỷ Vực Sâu</option><option value="mermaid">Nàng Tiên Cá</option><option value="megalodon">Megalodon</option></select><button class="btn primary" id="spawnBoss">Gọi boss</button></div>
    <p class="help" id="bossStatus"></p>
-   <div class="grid-3"><button class="btn secondary" id="rain">Mưa thức ăn</button><button class="btn secondary" data-hazard="treasure">Mưa kho báu</button><button class="btn secondary" data-hazard="mines">Thủy lôi</button><button class="btn secondary" data-hazard="whirl">Xoáy nước</button><button class="btn secondary" data-hazard="jelly">Đàn sứa</button><button class="btn secondary" data-hazard="ink">Mực đen</button></div>
+   <div class="grid-3"><button class="btn primary" id="quizNow" type="button">⚡ Gõ chữ nhanh</button><button class="btn secondary" id="rain">Mưa thức ăn</button><button class="btn secondary" data-hazard="treasure">Mưa kho báu</button><button class="btn secondary" data-hazard="mines">Thủy lôi</button><button class="btn secondary" data-hazard="whirl">Xoáy nước</button><button class="btn secondary" data-hazard="jelly">Đàn sứa</button><button class="btn secondary" data-hazard="ink">Mực đen</button></div>
   </section>
  </div>
 </section>
@@ -91,7 +91,7 @@
  <form id="settingsForm">
   <div class="columns">
    <section class="card"><div class="card-head"><h2>Ván chơi</h2></div>
-    <div class="fields"><label>Thời gian một ván<select name="roundSeconds"><option value="180">3 phút</option><option value="240">4 phút</option><option value="300">5 phút</option><option value="420">7 phút</option></select></label><label>Độ khó boss<select name="bossToughness"><option value="0.6">Dễ</option><option value="1">Vừa</option><option value="1.6">Khó</option></select></label></div>
+    <div class="fields"><label>Thời gian một ván<select name="roundSeconds"><option value="180">3 phút</option><option value="240">4 phút</option><option value="300">5 phút</option><option value="420">7 phút</option><option value="600">10 phút (mặc định)</option><option value="900">15 phút</option></select></label><label>Độ khó boss<select name="bossToughness"><option value="0.6">Dễ</option><option value="1">Vừa</option><option value="1.6">Khó</option></select></label></div>
     <label class="slider"><span>Số cá tối đa<output data-for="maxPlayers" data-unit=""></output></span><input name="maxPlayers" type="range" min="18" max="200" step="2"></label>
     <label class="toggle"><span>Chia 2 phe<small>Comment 1 hoặc 2 để chọn</small></span><input name="teamMode" type="checkbox" class="switch"></label>
     <label class="toggle"><span>Boss tự xuất hiện</span><input name="bossAuto" type="checkbox" class="switch"></label>
@@ -101,6 +101,8 @@
     <label class="slider"><span>Nhạc nền<output data-for="musicVolume" data-unit="%"></output></span><input name="musicVolume" type="range" min="0" max="100" step="5"></label>
     <label class="slider"><span>Hiệu ứng<output data-for="sfxVolume" data-unit="%"></output></span><input name="sfxVolume" type="range" min="0" max="100" step="5"></label>
     <label class="toggle"><span>Giọng đọc thông báo</span><input name="voice" type="checkbox" class="switch"></label>
+    <label class="toggle"><span>Gõ chữ nhanh<small>Thỉnh thoảng hiện một chữ, ai gõ nhanh được thưởng</small></span><input name="quiz" type="checkbox" class="switch"></label>
+    <label class="toggle"><span>MC nhắc cách chơi khi phòng vắng<small>Đọc kèm dòng chữ trên màn hình</small></span><input name="mcTips" type="checkbox" class="switch"></label>
     <label class="toggle"><span>Bảng hướng dẫn cho khách<small>Cách chơi và quà, hiện dưới bảng điểm</small></span><input name="showGuide" type="checkbox" class="switch"></label>
     <label class="slider"><span>Khoảng trống phía trên (avatar)<output data-for="safeTop" data-unit=" px"></output></span><input name="safeTop" type="range" min="0" max="300" step="10"></label>
     <label class="field">Trang trí theo mùa<select name="season"><option value="auto">Tự bật (Noel từ 20/11 đến hết tháng 12)</option><option value="noel">Luôn bật Noel</option><option value="off">Tắt</option></select></label>
